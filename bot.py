@@ -14,17 +14,17 @@ BACKUP_QURAN_API = "https://api.alquran.cloud/v1"
 BACKUP_HADITH_CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions"
 
 HADITH_EDITIONS_WEIGHTED = [
-    {"code": "ara-bukhari", "book": "صحيح البخاري", "weight": 38},
-    {"code": "ara-muslim", "book": "صحيح مسلم", "weight": 38},
+    {"code": "ara-bukhari", "book": "رواه البخاري", "weight": 40},
+    {"code": "ara-muslim", "book": "رواه مسلم", "weight": 40},
     {"code": "ara-nawawi", "book": "الأربعون النووية", "weight": 8},
-    {"code": "ara-tirmidhi", "book": "جامع الترمذي", "weight": 5},
-    {"code": "ara-abudawud", "book": "سنن أبي داود", "weight": 4},
-    {"code": "ara-nasai", "book": "سنن النسائي", "weight": 3},
-    {"code": "ara-ibnmajah", "book": "سنن ابن ماجه", "weight": 2},
-    {"code": "ara-malik", "book": "موطأ مالك", "weight": 2},
+    {"code": "ara-tirmidhi", "book": "رواه الترمذي", "weight": 4},
+    {"code": "ara-abudawud", "book": "رواه أبو داود", "weight": 3},
+    {"code": "ara-nasai", "book": "رواه النسائي", "weight": 2},
+    {"code": "ara-ibnmajah", "book": "رواه ابن ماجه", "weight": 2},
+    {"code": "ara-malik", "book": "رواه مالك", "weight": 1},
 ]
 
-CHANNELS_WITH_SOURCE = [" @VlP_2P", "@zz28r" 
+CHANNELS_WITH_SOURCE = [
 ]
 
 CHANNELS_WITHOUT_SOURCE = [
@@ -67,34 +67,36 @@ SURAHS = [
 ]
 
 HADITHS_FALLBACK = [
-    {"text": "«إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى»", "source": "متفق عليه", "explanation": "النية هي الأساس الذي يصح به العمل ويُقبل عند الله."},
+    {"text": "«إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى»", "source": "رواه البخاري ومسلم", "explanation": "النية هي الأساس الذي يصح به العمل ويُقبل عند الله."},
     {"text": "«الدين النصيحة» قلنا: لمن؟ قال: «لله، ولكتابه، ولرسوله، ولأئمة المسلمين وعامتهم»", "source": "رواه مسلم", "explanation": "النصيحة إرادة الخير للمنصوح وبذل الجهد في نفعه."},
-    {"text": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»", "source": "متفق عليه", "explanation": "من كمال الإيمان أن تتمنى لغيرك من الخير ما تتمناه لنفسك."},
-    {"text": "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت»", "source": "متفق عليه", "explanation": "حفظ اللسان عن الشر والغيبة، فلا يُنطق إلا بخير أو يُسكَت."},
+    {"text": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»", "source": "رواه البخاري ومسلم", "explanation": "من كمال الإيمان أن تتمنى لغيرك من الخير ما تتمناه لنفسك."},
+    {"text": "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت»", "source": "رواه البخاري ومسلم", "explanation": "حفظ اللسان عن الشر والغيبة، فلا يُنطق إلا بخير أو يُسكَت."},
     {"text": "«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»", "source": "رواه الترمذي", "explanation": "وصية جامعة تجمع بين مراقبة الله، ومحو الزلات بالحسنات، وحسن معاملة الناس."},
-    {"text": "«المسلم من سلم المسلمون من لسانه ويده»", "source": "متفق عليه", "explanation": "المسلم الحق يكف أذاه عن الناس قولاً وفعلاً."},
+    {"text": "«المسلم من سلم المسلمون من لسانه ويده»", "source": "رواه البخاري ومسلم", "explanation": "المسلم الحق يكف أذاه عن الناس قولاً وفعلاً."},
     {"text": "«الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء»", "source": "رواه أبو داود والترمذي", "explanation": "الرحمة بالخلق سبب لنزول رحمة الله الواسعة."},
     {"text": "«تبسمك في وجه أخيك صدقة»", "source": "رواه الترمذي", "explanation": "الابتسامة الصادقة وبشاشة الوجه باب يسير من أبواب الصدقة."},
-    {"text": "«الكلمة الطيبة صدقة»", "source": "متفق عليه", "explanation": "الكلام الحسن والذكر والدعاء والإصلاح تُكتب صدقة."},
+    {"text": "«الكلمة الطيبة صدقة»", "source": "رواه البخاري", "explanation": "الكلام الحسن والذكر والدعاء والإصلاح تُكتب صدقة."},
     {"text": "«احرص على ما ينفعك، واستعن بالله ولا تعجز»", "source": "رواه مسلم", "explanation": "الجمع بين الاجتهاد فيما ينفع في الدين والدنيا وبين التوكل والاستعانة بالله."},
     {"text": "«عجباً لأمر المؤمن، إن أمره كله خير، وليس ذاك لأحد إلا للمؤمن»", "source": "رواه مسلم", "explanation": "إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له."},
-    {"text": "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»", "source": "متفق عليه", "explanation": "ذكر يسير النطق عظيم الأجر والمنزلة عند الله."},
+    {"text": "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»", "source": "رواه البخاري ومسلم", "explanation": "ذكر يسير النطق عظيم الأجر والمنزلة عند الله."},
     {"text": "«خيركم من تعلم القرآن وعلمه»", "source": "رواه البخاري", "explanation": "أفضل الناس من يجمع بين تعلّم كتاب الله وتعليمه لغيره."},
     {"text": "«من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة»", "source": "رواه مسلم", "explanation": "سلوك طريق العلم الشرعي سبب لتيسير طريق الجنة."},
     {"text": "«من صلى عليّ صلاة صلى الله عليه بها عشراً»", "source": "رواه مسلم", "explanation": "فضل الصلاة على النبي ﷺ وثوابها المضاعف."},
-    {"text": "«أحب الأعمال إلى الله أدومها وإن قل»", "source": "متفق عليه", "explanation": "الاستمرار على الطاعة ولو كانت قليلة أحب إلى الله من العمل الكثير المنقطع."},
+    {"text": "«أحب الأعمال إلى الله أدومها وإن قل»", "source": "رواه البخاري ومسلم", "explanation": "الاستمرار على الطاعة ولو كانت قليلة أحب إلى الله من العمل الكثير المنقطع."},
     {"text": "«الطهور شطر الإيمان، والحمد لله تملأ الميزان»", "source": "رواه مسلم", "explanation": "عِظم فضل الطهارة والذكر والحمد في ميزان العبد."},
     {"text": "«لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجه طلق»", "source": "رواه مسلم", "explanation": "عدم الاستهانة بأي عمل معروف مهما بدا صغيراً."},
     {"text": "«من دل على خير فله مثل أجر فاعله»", "source": "رواه مسلم", "explanation": "الدلالة على الخير والإرشاد إليه يثمر أجراً مستمراً."},
     {"text": "«أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى»", "source": "رواه البخاري", "explanation": "عِظم أجر كفالة اليتيم والقرب من النبي ﷺ في الجنة."},
     {"text": "«ما نقصت صدقة من مال، وما زاد الله عبداً بعفو إلا عِزاً»", "source": "رواه مسلم", "explanation": "الصدقة تبارك المال وتزيده، والعفو يرفع قدر صاحبه ويعزّه."},
-    {"text": "«يسروا ولا تعسروا، وبشروا ولا تنفروا»", "source": "متفق عليه", "explanation": "التيسير والتبشير في الدعوة والتعليم والمعاملة."},
-    {"text": "«من قال: سبحان الله وبحمده في يوم مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر»", "source": "متفق عليه", "explanation": "مغفرة الذنوب بكثرة هذا الذكر العظيم."},
+    {"text": "«يسروا ولا تعسروا، وبشروا ولا تنفروا»", "source": "رواه البخاري ومسلم", "explanation": "التيسير والتبشير في الدعوة والتعليم والمعاملة."},
+    {"text": "«من قال: سبحان الله وبحمده في يوم مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر»", "source": "رواه البخاري ومسلم", "explanation": "مغفرة الذنوب بكثرة هذا الذكر العظيم."},
     {"text": "«دع ما يريبك إلى ما لا يريبك»", "source": "رواه الترمذي والنسائي", "explanation": "ترك المشتبهات والشكوك والتمسك بما تطمئن إليه النفس."},
-    {"text": "«إن الله رفيق يحب الرفق في الأمر كله»", "source": "متفق عليه", "explanation": "الرفق واللين يزيّن الأمور ويُحصّل ما لا يحصّله العنف."},
+    {"text": "«إن الله رفيق يحب الرفق في الأمر كله»", "source": "رواه البخاري ومسلم", "explanation": "الرفق واللين يزيّن الأمور ويُحصّل ما لا يحصّله العنف."},
     {"text": "«من لزم الاستغفار جعل الله له من كل هم فرجاً، ومن كل ضيق مخرجاً، ورزقه من حيث لا يحتسب»", "source": "رواه أبو داود", "explanation": "من ثمرات الاستغفار تفريج الهموم وتوسيع الرزق."},
-    {"text": "«من يرد الله به خيراً يفقهه في الدين»", "source": "متفق عليه", "explanation": "الفقه في الدين علامة إرادة الله الخير بالعبد."},
-    {"text": "«أفضل الذكر: لا إله إلا الله، وأفضل الدعاء: الحمد لله»", "source": "رواه الترمذي وحسنه", "explanation": "بيان فضل كلمة التوحيد والحمد على غيرهما."}
+    {"text": "«من يرد الله به خيراً يفقهه في الدين»", "source": "رواه البخاري ومسلم", "explanation": "الفقه في الدين علامة إرادة الله الخير بالعبد."},
+    {"text": "«أفضل الذكر: لا إله إلا الله، وأفضل الدعاء: الحمد لله»", "source": "رواه الترمذي وحسنه", "explanation": "بيان فضل كلمة التوحيد والحمد على غيرهما."},
+    {"text": "«إن الله حرم عليكم عقوق الأمهات، ووأد البنات، ومنعاً وهات، وكره لكم قيل وقال، وكثرة السؤال، وإضاعة المال»", "source": "رواه البخاري ومسلم", "explanation": "محرمات يجب اجتنابها."},
+    {"text": "«من قال حين يسمع النداء: اللهم رب هذه الدعوة التامة والصلاة القائمة آت محمداً الوسيلة والفضيلة»", "source": "رواه البخاري", "explanation": "فضل الدعاء بعد الأذان."}
 ]
 
 BISMILLAH = "بسم الله الرحمن الرحيم"
@@ -118,6 +120,40 @@ def strip_bismillah(text):
     return text
 
 
+def clean_clean_hadith_text(raw):
+    t = str(raw or "").strip()
+    t = re.sub(r"\u200f", "", t)
+    t = re.sub(r"\s*[.،]\s*[.،]+", "، ", t)
+    t = re.sub(r"\s*،\s*،", "،", t)
+    t = re.sub(r"\s*\.\s*\.", ".", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    t = t.strip('"').strip()
+    if not t.startswith("«"):
+        t = f"«{t}"
+    if not t.endswith("»"):
+        t = f"{t}»"
+    return t
+
+
+def summarize_hadith_benefit(text):
+    n = norm(text)
+    if "صلاه" in n or "مسجد" in n or "اذان" in n or "نداء" in n:
+        return "تعظيم شأن الصلاة والذكر والمحافظة عليهما."
+    if "والد" in n or "ام" in n or "عقوق" in n or "رحم" in n:
+        return "الحرص على البر وصلة الرحم وتجنب العقوق والقطيعة."
+    if "صدق" in n or "كذب" in n or "امان" in n:
+        return "التمسك بالصدق والأمانة وحفظ الحقوق."
+    if "علم" in n or "قران" in n:
+        return "فضل العلم الشرعي وتعلّم القرآن وتعليمه."
+    if "صدقه" in n or "انفاق" in n or "رزق" in n or "مال" in n:
+        return "الحث على الإنفاق في الخير وصيانة المال من الإضاعة."
+    if "غضب" in n or "خلق" in n or "رحم" in n or "رفق" in n:
+        return "التحلي بمكارم الأخلاق والرفق والرحمة بالناس."
+    if "استغفار" in n or "توب" in n or "ذكر" in n or "سبحان" in n:
+        return "دوام الذكر والاستغفار واللجوء إلى الله."
+    return "العمل بما دلت عليه السنة النبوية والتمسك بهدي النبي ﷺ."
+
+
 def fetch_json(url, timeout=12):
     try:
         res = requests.get(url, timeout=timeout)
@@ -137,6 +173,18 @@ def format_quran_quote(raw_text, header_bism=""):
     escaped = html.escape(raw_text.strip(), quote=False)
     bism_html = f"{html.escape(header_bism, quote=False)}\n\n" if header_bism else ""
     return f"<blockquote>{bism_html}﴿ {escaped} ﴾</blockquote>"
+
+
+def format_hadith_quote(text, source, explanation):
+    t_esc = html.escape(text, quote=False)
+    s_esc = html.escape(source, quote=False)
+    e_esc = html.escape(explanation, quote=False)
+    return (
+        "📜 <b>حديث نبوي </b>\n\n"
+        f"<blockquote>{t_esc}</blockquote>\n\n"
+        f"📚 <b>المصدر:</b> {s_esc}\n\n"
+        f"💡 <b>الشرح:</b> {e_esc}"
+    )
 
 
 def load_platform_quran():
@@ -212,7 +260,7 @@ def get_long_single_ayah():
         clean_len = len(norm(text))
         if MIN_AYAH_CHARS <= clean_len <= 1200:
             return (
-                "📖 <b>آية وتدبّر</b> 🍁\n\n"
+                "📖 <b>آية اليوم </b> 🍁\n\n"
                 f"{format_quran_quote(text)}\n\n"
                 f"📌 سورة {surah_name(surah)} — الآية ({number})"
             )
@@ -313,51 +361,36 @@ def fetch_hadith_from_book(edition_code):
             _HADITH_BOOK_CACHE[edition_code] = []
 
     pool = _HADITH_BOOK_CACHE.get(edition_code) or []
-    for _ in range(15):
+    for _ in range(18):
         item = random.choice(pool)
-        txt = str(item.get("text") or "").strip()
-        clean_len = len(norm(txt))
-        if 20 <= clean_len <= 950:
-            h_num = item.get("hadithnumber") or item.get("reference", {}).get("hadith")
-            return txt, h_num
-    return None, None
+        raw_txt = str(item.get("text") or "").strip()
+        clean_len = len(norm(raw_txt))
+        if 25 <= clean_len <= 650:
+            return clean_clean_hadith_text(raw_txt)
+    return None
 
 
 def get_hadith_post():
     weights = [x["weight"] for x in HADITH_EDITIONS_WEIGHTED]
     for _ in range(len(HADITH_EDITIONS_WEIGHTED) + 2):
         ed = random.choices(HADITH_EDITIONS_WEIGHTED, weights=weights, k=1)[0]
-        txt, h_num = fetch_hadith_from_book(ed["code"])
-        if txt:
-            src_label = f"{ed['book']} (رقم {h_num})" if h_num else ed["book"]
-            return (
-                "📜 <b>حديث نبوي شريف</b>\n\n"
-                f"{html.escape(txt, quote=False)}\n\n"
-                f"📚 <b>المصدر:</b> {html.escape(src_label, quote=False)}"
-            )
+        clean_txt = fetch_hadith_from_book(ed["code"])
+        if clean_txt:
+            expl = summarize_hadith_benefit(clean_txt)
+            return format_hadith_quote(clean_txt, ed["book"], expl)
 
     data = fetch_json(f"{PLATFORM}/api/v1/hadith.json")
     items = data.get("data") if isinstance(data, dict) else None
     if items:
         h = random.choice(items)
-        post = (
-            "📜 <b>حديث نبوي شريف</b>\n\n"
-            f"{html.escape(h['text'], quote=False)}\n\n"
-            f"📚 <b>المصدر:</b> {html.escape(h['source'], quote=False)}"
-        )
-        if h.get("explanation"):
-            post += f"\n\n💡 <b>الشرح:</b> {html.escape(h['explanation'], quote=False)}"
-        return post
+        clean_txt = clean_clean_hadith_text(h["text"])
+        expl = h.get("explanation") or summarize_hadith_benefit(clean_txt)
+        return format_hadith_quote(clean_txt, h["source"], expl)
 
     h = random.choice(HADITHS_FALLBACK)
-    post = (
-        "📜 <b>حديث نبوي شريف</b>\n\n"
-        f"{html.escape(h['text'], quote=False)}\n\n"
-        f"📚 <b>المصدر:</b> {html.escape(h['source'], quote=False)}"
-    )
-    if h.get("explanation"):
-        post += f"\n\n💡 <b>الشرح:</b> {html.escape(h['explanation'], quote=False)}"
-    return post
+    clean_txt = clean_clean_hadith_text(h["text"])
+    expl = h.get("explanation") or summarize_hadith_benefit(clean_txt)
+    return format_hadith_quote(clean_txt, h["source"], expl)
 
 
 def generate_post():
