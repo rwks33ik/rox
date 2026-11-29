@@ -15,14 +15,6 @@ on:
           - ayah
           - short_surah
           - hadith
-          - dua
-          - azkar
-          - prophet
-          - quran_story
-          - asmaa
-          - question
-          - tajweed
-          - ruqyah
 
 permissions:
   contents: read
@@ -52,5 +44,6 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          CHANNEL_ID_NO_SOURCE: ${{ secrets.CHANNEL_ID_NO_SOURCE }}
           POST_TYPE: ${{ github.event.inputs.kind || 'random' }}
         run: python bot.py
