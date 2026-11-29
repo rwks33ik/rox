@@ -13,51 +13,45 @@ PLATFORM = "https://alfathplatform.vercel.app"
 BACKUP_QURAN_API = "https://api.alquran.cloud/v1"
 BACKUP_HADITH_CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions"
 
-# مصادر الأحاديث الموثوقة (كتب السنة العربية عبر CDN)
-HADITH_EDITIONS = [
-    {"code": "ara-bukhari", "book": "صحيح البخاري"},
-    {"code": "ara-muslim", "book": "صحيح مسلم"},
-    {"code": "ara-abudawud", "book": "سنن أبي داود"},
-    {"code": "ara-tirmidhi", "book": "جامع الترمذي"},
-    {"code": "ara-nasai", "book": "سنن النسائي"},
-    {"code": "ara-ibnmajah", "book": "سنن ابن ماجه"},
-    {"code": "ara-malik", "book": "موطأ مالك"},
-    {"code": "ara-nawawi", "book": "الأربعون النووية"},
+HADITH_EDITIONS_WEIGHTED = [
+    {"code": "ara-bukhari", "book": "صحيح البخاري", "weight": 38},
+    {"code": "ara-muslim", "book": "صحيح مسلم", "weight": 38},
+    {"code": "ara-nawawi", "book": "الأربعون النووية", "weight": 8},
+    {"code": "ara-tirmidhi", "book": "جامع الترمذي", "weight": 5},
+    {"code": "ara-abudawud", "book": "سنن أبي داود", "weight": 4},
+    {"code": "ara-nasai", "book": "سنن النسائي", "weight": 3},
+    {"code": "ara-ibnmajah", "book": "سنن ابن ماجه", "weight": 2},
+    {"code": "ara-malik", "book": "موطأ مالك", "weight": 2},
 ]
 
-# 1) قنوات يُنشر فيها مع رابط منصة الفتح في الأسفل
-CHANNELS_WITH_SOURCE = [" @VlP_2P"
-    # "@channel_with_source",
+CHANNELS_WITH_SOURCE = [" @VlP_2P", "@zz28r" 
 ]
 
-# 2) قنوات يُنشر فيها بدون مصدر (بدون رابط منصة الفتح)
-CHANNELS_WITHOUT_SOURCE = [" @zz28r"
-    # "@channel_without_source",
+CHANNELS_WITHOUT_SOURCE = [
 ]
 
-# السور القصيرة التي تُنشر كاملة دفعة واحدة
 SHORT_SURAHS = [
-    1,    # الفاتحة
-    93,   # الضحى
-    94,   # الشرح
-    95,   # التين
-    97,   # القدر
-    99,   # الزلزلة
-    100,  # العاديات
-    101,  # القارعة
-    102,  # التكاثر
-    103,  # العصر
-    104,  # الهمزة
-    105,  # الفيل
-    106,  # قريش
-    107,  # الماعون
-    108,  # الكوثر
-    109,  # الكافرون
-    110,  # النصر
-    111,  # المسد
-    112,  # الإخلاص
-    113,  # الفلق
-    114,  # الناس
+    1,
+    93,
+    94,
+    95,
+    97,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
 ]
 
 SURAHS = [
@@ -72,41 +66,40 @@ SURAHS = [
     "التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"
 ]
 
-# قائمة احتياطية للأحاديث في حال تعذر الوصول للـ API والـ CDN معاً
 HADITHS_FALLBACK = [
-    {"text": "«إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى»", "source": "متفق عليه"},
-    {"text": "«الدين النصيحة» قلنا: لمن؟ قال: «لله، ولكتابه، ولرسوله، ولأئمة المسلمين وعامتهم»", "source": "رواه مسلم"},
-    {"text": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»", "source": "متفق عليه"},
-    {"text": "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت»", "source": "متفق عليه"},
-    {"text": "«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»", "source": "رواه الترمذي"},
-    {"text": "«المسلم من سلم المسلمون من لسانه ويده»", "source": "متفق عليه"},
-    {"text": "«الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء»", "source": "رواه أبو داود والترمذي"},
-    {"text": "«تبسمك في وجه أخيك صدقة»", "source": "رواه الترمذي"},
-    {"text": "«الكلمة الطيبة صدقة»", "source": "متفق عليه"},
-    {"text": "«احرص على ما ينفعك، واستعن بالله ولا تعجز»", "source": "رواه مسلم"},
-    {"text": "«عجباً لأمر المؤمن، إن أمره كله خير، وليس ذاك لأحد إلا للمؤمن»", "source": "رواه مسلم"},
-    {"text": "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»", "source": "متفق عليه"},
-    {"text": "«خيركم من تعلم القرآن وعلمه»", "source": "رواه البخاري"},
-    {"text": "«من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة»", "source": "رواه مسلم"},
-    {"text": "«من صلى عليّ صلاة صلى الله عليه بها عشراً»", "source": "رواه مسلم"},
-    {"text": "«أحب الأعمال إلى الله أدومها وإن قل»", "source": "متفق عليه"},
-    {"text": "«الطهور شطر الإيمان، والحمد لله تملأ الميزان»", "source": "رواه مسلم"},
-    {"text": "«لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجه طلق»", "source": "رواه مسلم"},
-    {"text": "«من دل على خير فله مثل أجر فاعله»", "source": "رواه مسلم"},
-    {"text": "«أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى»", "source": "رواه البخاري"},
-    {"text": "«ما نقصت صدقة من مال، وما زاد الله عبداً بعفو إلا عِزاً»", "source": "رواه مسلم"},
-    {"text": "«يسروا ولا تعسروا، وبشروا ولا تنفروا»", "source": "متفق عليه"},
-    {"text": "«من قال: سبحان الله وبحمده في يوم مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر»", "source": "متفق عليه"},
-    {"text": "«دع ما يريبك إلى ما لا يريبك»", "source": "رواه الترمذي والنسائي"},
-    {"text": "«إن الله رفيق يحب الرفق في الأمر كله»", "source": "متفق عليه"},
-    {"text": "«من لزم الاستغفار جعل الله له من كل هم فرجاً، ومن كل ضيق مخرجاً، ورزقه من حيث لا يحتسب»", "source": "رواه أبو داود"},
-    {"text": "«من يرد الله به خيراً يفقهه في الدين»", "source": "متفق عليه"},
-    {"text": "«أفضل الذكر: لا إله إلا الله، وأفضل الدعاء: الحمد لله»", "source": "رواه الترمذي وحسنه"}
+    {"text": "«إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى»", "source": "متفق عليه", "explanation": "النية هي الأساس الذي يصح به العمل ويُقبل عند الله."},
+    {"text": "«الدين النصيحة» قلنا: لمن؟ قال: «لله، ولكتابه، ولرسوله، ولأئمة المسلمين وعامتهم»", "source": "رواه مسلم", "explanation": "النصيحة إرادة الخير للمنصوح وبذل الجهد في نفعه."},
+    {"text": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»", "source": "متفق عليه", "explanation": "من كمال الإيمان أن تتمنى لغيرك من الخير ما تتمناه لنفسك."},
+    {"text": "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت»", "source": "متفق عليه", "explanation": "حفظ اللسان عن الشر والغيبة، فلا يُنطق إلا بخير أو يُسكَت."},
+    {"text": "«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»", "source": "رواه الترمذي", "explanation": "وصية جامعة تجمع بين مراقبة الله، ومحو الزلات بالحسنات، وحسن معاملة الناس."},
+    {"text": "«المسلم من سلم المسلمون من لسانه ويده»", "source": "متفق عليه", "explanation": "المسلم الحق يكف أذاه عن الناس قولاً وفعلاً."},
+    {"text": "«الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء»", "source": "رواه أبو داود والترمذي", "explanation": "الرحمة بالخلق سبب لنزول رحمة الله الواسعة."},
+    {"text": "«تبسمك في وجه أخيك صدقة»", "source": "رواه الترمذي", "explanation": "الابتسامة الصادقة وبشاشة الوجه باب يسير من أبواب الصدقة."},
+    {"text": "«الكلمة الطيبة صدقة»", "source": "متفق عليه", "explanation": "الكلام الحسن والذكر والدعاء والإصلاح تُكتب صدقة."},
+    {"text": "«احرص على ما ينفعك، واستعن بالله ولا تعجز»", "source": "رواه مسلم", "explanation": "الجمع بين الاجتهاد فيما ينفع في الدين والدنيا وبين التوكل والاستعانة بالله."},
+    {"text": "«عجباً لأمر المؤمن، إن أمره كله خير، وليس ذاك لأحد إلا للمؤمن»", "source": "رواه مسلم", "explanation": "إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له."},
+    {"text": "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»", "source": "متفق عليه", "explanation": "ذكر يسير النطق عظيم الأجر والمنزلة عند الله."},
+    {"text": "«خيركم من تعلم القرآن وعلمه»", "source": "رواه البخاري", "explanation": "أفضل الناس من يجمع بين تعلّم كتاب الله وتعليمه لغيره."},
+    {"text": "«من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة»", "source": "رواه مسلم", "explanation": "سلوك طريق العلم الشرعي سبب لتيسير طريق الجنة."},
+    {"text": "«من صلى عليّ صلاة صلى الله عليه بها عشراً»", "source": "رواه مسلم", "explanation": "فضل الصلاة على النبي ﷺ وثوابها المضاعف."},
+    {"text": "«أحب الأعمال إلى الله أدومها وإن قل»", "source": "متفق عليه", "explanation": "الاستمرار على الطاعة ولو كانت قليلة أحب إلى الله من العمل الكثير المنقطع."},
+    {"text": "«الطهور شطر الإيمان، والحمد لله تملأ الميزان»", "source": "رواه مسلم", "explanation": "عِظم فضل الطهارة والذكر والحمد في ميزان العبد."},
+    {"text": "«لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجه طلق»", "source": "رواه مسلم", "explanation": "عدم الاستهانة بأي عمل معروف مهما بدا صغيراً."},
+    {"text": "«من دل على خير فله مثل أجر فاعله»", "source": "رواه مسلم", "explanation": "الدلالة على الخير والإرشاد إليه يثمر أجراً مستمراً."},
+    {"text": "«أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى»", "source": "رواه البخاري", "explanation": "عِظم أجر كفالة اليتيم والقرب من النبي ﷺ في الجنة."},
+    {"text": "«ما نقصت صدقة من مال، وما زاد الله عبداً بعفو إلا عِزاً»", "source": "رواه مسلم", "explanation": "الصدقة تبارك المال وتزيده، والعفو يرفع قدر صاحبه ويعزّه."},
+    {"text": "«يسروا ولا تعسروا، وبشروا ولا تنفروا»", "source": "متفق عليه", "explanation": "التيسير والتبشير في الدعوة والتعليم والمعاملة."},
+    {"text": "«من قال: سبحان الله وبحمده في يوم مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر»", "source": "متفق عليه", "explanation": "مغفرة الذنوب بكثرة هذا الذكر العظيم."},
+    {"text": "«دع ما يريبك إلى ما لا يريبك»", "source": "رواه الترمذي والنسائي", "explanation": "ترك المشتبهات والشكوك والتمسك بما تطمئن إليه النفس."},
+    {"text": "«إن الله رفيق يحب الرفق في الأمر كله»", "source": "متفق عليه", "explanation": "الرفق واللين يزيّن الأمور ويُحصّل ما لا يحصّله العنف."},
+    {"text": "«من لزم الاستغفار جعل الله له من كل هم فرجاً، ومن كل ضيق مخرجاً، ورزقه من حيث لا يحتسب»", "source": "رواه أبو داود", "explanation": "من ثمرات الاستغفار تفريج الهموم وتوسيع الرزق."},
+    {"text": "«من يرد الله به خيراً يفقهه في الدين»", "source": "متفق عليه", "explanation": "الفقه في الدين علامة إرادة الله الخير بالعبد."},
+    {"text": "«أفضل الذكر: لا إله إلا الله، وأفضل الدعاء: الحمد لله»", "source": "رواه الترمذي وحسنه", "explanation": "بيان فضل كلمة التوحيد والحمد على غيرهما."}
 ]
 
 BISMILLAH = "بسم الله الرحمن الرحيم"
-MIN_AYAH_CHARS = 75    # الحد الأدنى لطول الآية الواحدة الكبيرة (بدون تشكيل)
-MIN_MERGED_CHARS = 95  # الحد الأدنى لطول الآيات المدموجة المتتالية
+MIN_AYAH_CHARS = 75
+MIN_MERGED_CHARS = 95
 
 _QURAN_CACHE = None
 _HADITH_BOOK_CACHE = {}
@@ -147,7 +140,6 @@ def format_quran_quote(raw_text, header_bism=""):
 
 
 def load_platform_quran():
-    """المصدر الأساسي للقرآن: API منصة الفتح"""
     global _QURAN_CACHE
     if _QURAN_CACHE is not None:
         return _QURAN_CACHE
@@ -167,13 +159,13 @@ def load_platform_quran():
 
 
 def get_platform_surah_ayahs(surah_num):
-    """جلب آيات سورة من API منصة الفتح أولاً، ثم API الاحتياطي عند الحاجة"""
     surahs = load_platform_quran()
     if surahs:
         for idx, sr in enumerate(surahs):
             s_id = sr.get("number") or sr.get("id") or (idx + 1)
             if int(s_id) == int(surah_num) and isinstance(sr.get("ayahs"), list):
-                return sr["ayahs"]
+                if len(sr["ayahs"]) > 0:
+                    return sr["ayahs"]
 
     backup = fetch_json(f"{BACKUP_QURAN_API}/surah/{surah_num}/quran-uthmani")
     if backup and isinstance(backup.get("data"), dict):
@@ -182,7 +174,6 @@ def get_platform_surah_ayahs(surah_num):
 
 
 def get_platform_random_ayah_item():
-    """جلب آية عشوائية من API منصة الفتح أولاً، ثم API الاحتياطي"""
     surahs = load_platform_quran()
     if surahs:
         for _ in range(15):
@@ -209,7 +200,6 @@ def get_platform_random_ayah_item():
 
 
 def get_long_single_ayah():
-    """جلب آية كبيرة طويلة من API المنصة"""
     for _ in range(18):
         item = get_platform_random_ayah_item()
         if not item:
@@ -230,7 +220,6 @@ def get_long_single_ayah():
 
 
 def get_merged_ayahs():
-    """دمج عدة آيات متتالية من نفس السورة من API المنصة"""
     for _ in range(12):
         surah_num = random.randint(1, 114)
         if surah_num in SHORT_SURAHS:
@@ -269,34 +258,37 @@ def get_merged_ayahs():
 
 
 def get_short_surah_post():
-    """نشر سورة قصيرة كاملة بإطار اقتباس"""
-    surah_num = random.choice(SHORT_SURAHS)
-    ayahs = get_platform_surah_ayahs(surah_num)
-    if not ayahs:
-        return None
-
-    parts = []
-    for idx, a in enumerate(ayahs):
-        num = int(a.get("numberInSurah") or a.get("ayah") or (idx + 1))
-        txt = a.get("text") or ""
-        if not txt:
+    candidates = [random.choice(SHORT_SURAHS)] + [s for s in SHORT_SURAHS if s != SHORT_SURAHS[0]][:5]
+    for surah_num in candidates:
+        ayahs = get_platform_surah_ayahs(surah_num)
+        if not ayahs:
             continue
-        if num == 1 and surah_num not in (1, 9):
-            txt = strip_bismillah(txt)
-        parts.append(f"{txt} ﴿{num}﴾")
 
-    if not parts:
-        return None
+        parts = []
+        for idx, a in enumerate(ayahs):
+            num = int(a.get("numberInSurah") or a.get("ayah") or (idx + 1))
+            txt = a.get("text") or ""
+            if not txt:
+                continue
+            if num == 1 and surah_num not in (1, 9):
+                txt = strip_bismillah(txt)
+            parts.append(f"{txt} ﴿{num}﴾")
 
-    body = " ".join(parts)
-    header_bism = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" if surah_num not in (1, 9) else ""
-    return (
-        f"📖 <b>سورة {surah_name(surah_num)} كاملة</b> 🌿\n\n"
-        f"{format_quran_quote(body, header_bism)}"
-    )
+        if not parts:
+            continue
+
+        body = " ".join(parts)
+        header_bism = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" if surah_num not in (1, 9) else ""
+        return (
+            f"📖 <b>سورة {surah_name(surah_num)} كاملة</b> 🌿\n\n"
+            f"{format_quran_quote(body, header_bism)}"
+        )
+    return None
 
 
-def get_quran_post():
+def get_quran_post(force_short_surah=False):
+    if force_short_surah:
+        return get_short_surah_post() or get_long_single_ayah() or get_merged_ayahs()
     mode = random.choices(
         ["long_ayah", "merged_ayahs", "short_surah"],
         weights=[45, 35, 20],
@@ -310,7 +302,6 @@ def get_quran_post():
 
 
 def fetch_hadith_from_book(edition_code):
-    """جلب حديث عربي مناسب الطول من كتب السنة الموثوقة"""
     if edition_code not in _HADITH_BOOK_CACHE:
         payload = fetch_json(f"{BACKUP_HADITH_CDN}/{edition_code}.min.json", timeout=15)
         if not payload:
@@ -333,45 +324,56 @@ def fetch_hadith_from_book(edition_code):
 
 
 def get_hadith_post():
-    """مصدر الأحاديث الأساسي: كتب السنة الموثوقة (البخاري، مسلم، السنن...) + احتياطي المنصة والقائمة"""
-    shuffled_books = random.sample(HADITH_EDITIONS, len(HADITH_EDITIONS))
-    for ed in shuffled_books:
+    weights = [x["weight"] for x in HADITH_EDITIONS_WEIGHTED]
+    for _ in range(len(HADITH_EDITIONS_WEIGHTED) + 2):
+        ed = random.choices(HADITH_EDITIONS_WEIGHTED, weights=weights, k=1)[0]
         txt, h_num = fetch_hadith_from_book(ed["code"])
         if txt:
             src_label = f"{ed['book']} (رقم {h_num})" if h_num else ed["book"]
             return (
                 "📜 <b>حديث نبوي شريف</b>\n\n"
-                f"<blockquote>{html.escape(txt, quote=False)}</blockquote>\n\n"
+                f"{html.escape(txt, quote=False)}\n\n"
                 f"📚 <b>المصدر:</b> {html.escape(src_label, quote=False)}"
             )
 
-    # احتياطي أول: API منصة الفتح
     data = fetch_json(f"{PLATFORM}/api/v1/hadith.json")
     items = data.get("data") if isinstance(data, dict) else None
     if items:
         h = random.choice(items)
         post = (
             "📜 <b>حديث نبوي شريف</b>\n\n"
-            f"<blockquote>{html.escape(h['text'], quote=False)}</blockquote>\n\n"
+            f"{html.escape(h['text'], quote=False)}\n\n"
             f"📚 <b>المصدر:</b> {html.escape(h['source'], quote=False)}"
         )
         if h.get("explanation"):
             post += f"\n\n💡 <b>الشرح:</b> {html.escape(h['explanation'], quote=False)}"
         return post
 
-    # احتياطي أخير: القائمة المحلية
     h = random.choice(HADITHS_FALLBACK)
-    return (
+    post = (
         "📜 <b>حديث نبوي شريف</b>\n\n"
-        f"<blockquote>{html.escape(h['text'], quote=False)}</blockquote>\n\n"
+        f"{html.escape(h['text'], quote=False)}\n\n"
         f"📚 <b>المصدر:</b> {html.escape(h['source'], quote=False)}"
     )
+    if h.get("explanation"):
+        post += f"\n\n💡 <b>الشرح:</b> {html.escape(h['explanation'], quote=False)}"
+    return post
 
 
 def generate_post():
-    kind = POST_TYPE if POST_TYPE in ("ayah", "hadith") else random.choice(["ayah", "hadith"])
+    if POST_TYPE == "short_surah":
+        res = get_quran_post(force_short_surah=True)
+        if not res:
+            raise RuntimeError("تعذر جلب السورة القصيرة كاملة من المصادر المتاحة.")
+        return res
+    if POST_TYPE == "ayah":
+        return get_quran_post(force_short_surah=False) or get_hadith_post()
+    if POST_TYPE == "hadith":
+        return get_hadith_post()
+
+    kind = random.choice(["ayah", "hadith"])
     if kind == "ayah":
-        return get_quran_post() or get_hadith_post()
+        return get_quran_post(force_short_surah=False) or get_hadith_post()
     return get_hadith_post()
 
 
