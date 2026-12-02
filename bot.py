@@ -26,11 +26,13 @@ HADITH_EDITIONS_WEIGHTED = [
 CHANNELS_WITH_SOURCE = [
     "@VlP_2P",
     "@zz28r",
-    "@A7s_AliAlaa"
+    "@A7s_AliAlaa",
+    "@Nartaqee57" 
+    
 ]
 
 
-CHANNELS_WITHOUT_SOURCE = [
+CHANNELS_WITHOUT_SOURCE = [ "@abcdefghiqklmnoprstu" 
 ]
 
 SHORT_SURAHS = [
