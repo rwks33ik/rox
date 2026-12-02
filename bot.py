@@ -23,7 +23,7 @@ HADITH_EDITIONS_WEIGHTED = [
     {"code": "ara-ibnmajah", "book": "رواه ابن ماجه", "weight": 2},
     {"code": "ara-malik", "book": "رواه مالك", "weight": 1},
 ]
-CHANNELS_WITH_SOURCE = ["@VlP_2P, @zz28r"
+CHANNELS_WITH_SOURCE = ["@VlP_2P, @zz28r,@A7s_AliAlaa"
 ]
 
 CHANNELS_WITHOUT_SOURCE = [
