@@ -30,6 +30,8 @@ CHANNELS_WITH_SOURCE = [
     "@Nartaqee57",
     "@Auction_Elon ", 
     " @ahmedhskm",
+    "@religious_channel00",
+    " @hafzs207"
     
 ]
 
