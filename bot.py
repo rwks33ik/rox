@@ -27,7 +27,9 @@ CHANNELS_WITH_SOURCE = [
     "@VlP_2P",
     "@zz28r",
     "@A7s_AliAlaa",
-    "@Nartaqee57" 
+    "@Nartaqee57",
+    "@Auction_Elon ", 
+    " @ahmedhskm",
     
 ]
 
