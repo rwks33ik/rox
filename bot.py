@@ -34,7 +34,7 @@ CHANNELS_WITH_SOURCE = [
 ]
 
 
-CHANNELS_WITHOUT_SOURCE = [ "@abcdefghiqklmnoprstu" 
+CHANNELS_WITHOUT_SOURCE = [ "@abcdefghiqklmnoprstu","@NvgecQtEsP1lYTQ0"
 ]
 
 SHORT_SURAHS = [
