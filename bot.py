@@ -3,7 +3,10 @@ import io
 import os
 import random
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 
 import requests
@@ -24,7 +27,7 @@ RECITERS = [
     {"id": "Husary_128kbps", "name": "محمود خليل الحصري"},
 ]
 
-# مصادر الأحاديث (البنك الواضح + المصادر المتاحة)
+# مصادر الأحاديث المتنوعة
 HADEETH_ENC_API = "https://hadeethenc.com/api/v1"
 UMMAH_API = "https://ummahapi.com/api"
 HADEETH_ENC_CATEGORIES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -72,41 +75,41 @@ SURAHS = [
 ]
 
 CLEAR_HADITHS_BANK = [
-    {"title": "خطورة ترك الأمر بالمعروف", "text": "وَالَّذِي نَفْسِي بِيَدِهِ، لَتَأْمُرُنَّ بِالْمَعْرُوفِ، وَلَتَنْهَوُنَّ عَنِ الْمُنْكَرِ، أَوْ لَيُوشِكَنَّ اللَّهُ أَنْ يَبْعَثَ عَلَيْكُمْ عِقَابًا مِنْهُ، ثُمَّ تَدْعُونَهُ فَلَا يُسْتَجَابُ لَكُمْ", "source": "رواه الترمذي (2169)"},
-    {"title": "خطورة الظلم", "text": "اتَّقُوا الظُّلْمَ، فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ", "source": "رواه مسلم (2578)"},
-    {"title": "فساد القلب", "text": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ", "source": "متفق عليه"},
-    {"title": "خطورة الكبر", "text": "لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ", "source": "رواه مسلم (91)"},
-    {"title": "ضياع الأمانة", "text": "إِذَا ضُيِّعَتِ الْأَمَانَةُ فَانْتَظِرِ السَّاعَةَ", "source": "رواه البخاري (6496)"},
-    {"title": "كثرة القتل", "text": "لَا تَقُومُ السَّاعَةُ حَتَّى يَكْثُرَ الْهَرْجُ. قَالُوا: وَمَا الْهَرْجُ؟ قَالَ: الْقَتْلُ الْقَتْلُ", "source": "متفق عليه"},
-    {"title": "خطر النميمة", "text": "لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ", "source": "متفق عليه"},
-    {"title": "حفظ اللسان", "text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "source": "متفق عليه"},
-    {"title": "حقيقة المفلس", "text": "إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ، وَيَأْتِي قَدْ شَتَمَ هَذَا، وَقَذَفَ هَذَا، وَأَكَلَ مَالَ هَذَا...", "source": "رواه مسلم (2581)"},
-    {"title": "التمسك بالدين وقت الفتن", "text": "الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ", "source": "رواه مسلم (2948)"},
-    {"title": "التوبة إلى الله", "text": "إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ", "source": "رواه مسلم (2759)"},
-    {"title": "الموت وانقطاع العمل", "text": "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ", "source": "رواه مسلم (1631)"},
-    {"title": "ضياع الدنيا والآخرة", "text": "مَنْ كَانَتِ الْآخِرَةُ هَمَّهُ، جَعَلَ اللَّهُ غِنَاهُ فِي قَلْبِهِ، وَجَمَعَ لَهُ شَمْلَهُ، وَأَتَتْهُ الدُّنْيَا وَهِيَ رَاغِمَةٌ", "source": "رواه الترمذي (2465)"},
-    {"title": "النجاة من النار", "text": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "source": "متفق عليه"},
-    {"title": "التنافس على الدنيا", "text": "فَوَاللَّهِ مَا الْفَقْرَ أَخْشَى عَلَيْكُمْ، وَلَكِنِّي أَخْشَى أَنْ تُبْسَطَ عَلَيْكُمُ الدُّنْيَا كَمَا بُسِطَتْ عَلَى مَنْ كَانَ قَبْلَكُمْ، فَتَنَافَسُوهَا كَمَا تَنَافَسُوهَا، وَتُهْلِكَكُمْ كَمَا أَهْلَكَتْهُمْ", "source": "متفق عليه"},
-    {"title": "حق الله على عباده", "text": "حَقُّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا", "source": "متفق عليه"},
-    {"title": "خطر الكذب", "text": "إِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ", "source": "متفق عليه"},
-    {"title": "حقوق المسلمين", "text": "كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ", "source": "رواه مسلم (2564)"},
-    {"title": "محاسبة النفس", "text": "لَا تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمُرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَ فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَ أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَ أَبْلَاهُ", "source": "رواه الترمذي (2417)"},
-    {"title": "فضل التوحيد", "text": "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ", "source": "رواه مسلم (26)"},
-    {"title": "النية والعمل", "text": "إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى", "source": "رواه البخاري ومسلم"},
-    {"title": "محبة الخير للناس", "text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", "source": "رواه البخاري ومسلم"},
-    {"title": "سلامة المسلم", "text": "المسلم من سلم المسلمون من لسانه ويده", "source": "رواه البخاري ومسلم"},
-    {"title": "الكلمة الطيبة", "text": "الكلمة الطيبة صدقة", "source": "رواه البخاري"},
-    {"title": "فضل تعلم القرآن", "text": "خيركم من تعلم القرآن وعلمه", "source": "رواه البخاري"},
-    {"title": "الفقه في الدين", "text": "من يرد الله به خيراً يفقهه في الدين", "source": "رواه البخاري ومسلم"},
-    {"title": "الرفق", "text": "إن الله رفيق يحب الرفق في الأمر كله", "source": "رواه البخاري ومسلم"},
-    {"title": "التسبيح والذكر", "text": "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم", "source": "رواه البخاري ومسلم"},
-    {"title": "الصلاة على النبي ﷺ", "text": "من صلى عليّ صلاة صلى الله عليه بها عشراً", "source": "رواه مسلم"},
-    {"title": "الدلالة على الخير", "text": "من دل على خير فله مثل أجر فاعله", "source": "رواه مسلم"},
-    {"title": "أحب الأعمال إلى الله", "text": "أحب الأعمال إلى الله أدومها وإن قل", "source": "رواه البخاري ومسلم"},
-    {"title": "التيسير والتبشير", "text": "يسروا ولا تعسروا، وبشروا ولا تنفروا", "source": "رواه البخاري ومسلم"},
-    {"title": "الطهور والحمد", "text": "الطهور شطر الإيمان، والحمد لله تملأ الميزان", "source": "رواه مسلم"},
-    {"title": "طلب العلم", "text": "من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة", "source": "رواه مسلم"},
-    {"title": "كفالة اليتيم", "text": "أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى", "source": "رواه البخاري"},
+    {"text": "وَالَّذِي نَفْسِي بِيَدِهِ، لَتَأْمُرُنَّ بِالْمَعْرُوفِ، وَلَتَنْهَوُنَّ عَنِ الْمُنْكَرِ، أَوْ لَيُوشِكَنَّ اللَّهُ أَنْ يَبْعَثَ عَلَيْكُمْ عِقَابًا مِنْهُ، ثُمَّ تَدْعُونَهُ فَلَا يُسْتَجَابُ لَكُمْ", "source": "رواه الترمذي (2169)"},
+    {"text": "اتَّقُوا الظُّلْمَ، فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ", "source": "رواه مسلم (2578)"},
+    {"text": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ", "source": "متفق عليه"},
+    {"text": "لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ", "source": "رواه مسلم (91)"},
+    {"text": "إِذَا ضُيِّعَتِ الْأَمَانَةُ فَانْتَظِرِ السَّاعَةَ", "source": "رواه البخاري (6496)"},
+    {"text": "لَا تَقُومُ السَّاعَةُ حَتَّى يَكْثُرَ الْهَرْجُ. قَالُوا: وَمَا الْهَرْجُ؟ قَالَ: الْقَتْلُ الْقَتْلُ", "source": "متفق عليه"},
+    {"text": "لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ", "source": "متفق عليه"},
+    {"text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "source": "متفق عليه"},
+    {"text": "إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ، وَيَأْتِي قَدْ شَتَمَ هَذَا، وَقَذَفَ هَذَا، وَأَكَلَ مَالَ هَذَا...", "source": "رواه مسلم (2581)"},
+    {"text": "الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ", "source": "رواه مسلم (2948)"},
+    {"text": "إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ", "source": "رواه مسلم (2759)"},
+    {"text": "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ", "source": "رواه مسلم (1631)"},
+    {"text": "مَنْ كَانَتِ الْآخِرَةُ هَمَّهُ، جَعَلَ اللَّهُ غِنَاهُ فِي قَلْبِهِ، وَجَمَعَ لَهُ شَمْلَهُ، وَأَتَتْهُ الدُّنْيَا وَهِيَ رَاغِمَةٌ", "source": "رواه الترمذي (2465)"},
+    {"text": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "source": "متفق عليه"},
+    {"text": "فَوَاللَّهِ مَا الْفَقْرَ أَخْشَى عَلَيْكُمْ، وَلَكِنِّي أَخْشَى أَنْ تُبْسَطَ عَلَيْكُمُ الدُّنْيَا كَمَا بُسِطَتْ عَلَى مَنْ كَانَ قَبْلَكُمْ، فَتَنَافَسُوهَا كَمَا تَنَافَسُوهَا، وَتُهْلِكَكُمْ كَمَا أَهْلَكَتْهُمْ", "source": "متفق عليه"},
+    {"text": "حَقُّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا", "source": "متفق عليه"},
+    {"text": "إِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ", "source": "متفق عليه"},
+    {"text": "كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ", "source": "رواه مسلم (2564)"},
+    {"text": "لَا تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمُرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَ فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَ أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَ أَبْلَاهُ", "source": "رواه الترمذي (2417)"},
+    {"text": "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ", "source": "رواه مسلم (26)"},
+    {"text": "إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى", "source": "رواه البخاري ومسلم"},
+    {"text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", "source": "رواه البخاري ومسلم"},
+    {"text": "المسلم من سلم المسلمون من لسانه ويده", "source": "رواه البخاري ومسلم"},
+    {"text": "الكلمة الطيبة صدقة", "source": "رواه البخاري"},
+    {"text": "خيركم من تعلم القرآن وعلمه", "source": "رواه البخاري"},
+    {"text": "من يرد الله به خيراً يفقهه في الدين", "source": "رواه البخاري ومسلم"},
+    {"text": "إن الله رفيق يحب الرفق في الأمر كله", "source": "رواه البخاري ومسلم"},
+    {"text": "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم", "source": "رواه البخاري ومسلم"},
+    {"text": "من صلى عليّ صلاة صلى الله عليه بها عشراً", "source": "رواه مسلم"},
+    {"text": "من دل على خير فله مثل أجر فاعله", "source": "رواه مسلم"},
+    {"text": "أحب الأعمال إلى الله أدومها وإن قل", "source": "رواه البخاري ومسلم"},
+    {"text": "يسروا ولا تعسروا، وبشروا ولا تنفروا", "source": "رواه البخاري ومسلم"},
+    {"text": "الطهور شطر الإيمان، والحمد لله تملأ الميزان", "source": "رواه مسلم"},
+    {"text": "من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة", "source": "رواه مسلم"},
+    {"text": "أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى", "source": "رواه البخاري"},
 ]
 
 BISMILLAH = "بسم الله الرحمن الرحيم"
@@ -190,7 +193,6 @@ def verify_audio_url(url, timeout=10):
 
 
 def choose_working_reciter(ayah_refs):
-    """يختار قارئاً عشوائياً متأكداً من توفر مقاطع الآيات المطلوبة بدقة."""
     pool = list(RECITERS)
     random.shuffle(pool)
     for rec in pool:
@@ -213,22 +215,65 @@ def download_audio_bytes(url, timeout=20):
         return None
 
 
+def merge_mp3_chunks_with_ffmpeg(mp3_chunks):
+    """يدمج عدة مقاطع MP3 في ملف MP3 واحد متصل باستخدام ffmpeg إذا كان متاحاً."""
+    if not mp3_chunks:
+        return None
+    if len(mp3_chunks) == 1:
+        return mp3_chunks[0]
+
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        return None
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        list_path = os.path.join(tmpdir, "inputs.txt")
+        out_path = os.path.join(tmpdir, "merged.mp3")
+        input_files = []
+
+        for i, chunk in enumerate(mp3_chunks):
+            part_path = os.path.join(tmpdir, f"part_{i:03d}.mp3")
+            with open(part_path, "wb") as f:
+                f.write(chunk)
+            input_files.append(part_path)
+
+        with open(list_path, "w", encoding="utf-8") as lf:
+            for p in input_files:
+                safe_p = p.replace("'", "'\\''")
+                lf.write(f"file '{safe_p}'\n")
+
+        cmd = [
+            ffmpeg_bin,
+            "-y",
+            "-f", "concat",
+            "-safe", "0",
+            "-i", list_path,
+            "-c", "copy",
+            out_path,
+        ]
+        try:
+            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
+            if proc.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 512:
+                with open(out_path, "rb") as out_f:
+                    return out_f.read()
+        except Exception:
+            return None
+    return None
+
+
 def format_quran_quote(raw_text, header_bism=""):
     escaped = html.escape(raw_text.strip(), quote=False)
     bism_html = f"{html.escape(header_bism, quote=False)}\n\n" if header_bism else ""
     return f"<blockquote>{bism_html}﴿ {escaped} ﴾</blockquote>"
 
 
-def format_hadith_quote(text, source, title=""):
+def format_hadith_quote(text, source):
     t_esc = html.escape(text, quote=False)
     s_esc = html.escape(source, quote=False)
-    title_block = f"<b>{html.escape(title.strip())}</b>\n\n" if title and title.strip() else ""
     return (
-        "🕌 <b>أحاديث نبوية شريفة</b>\n\n"
-        f"{title_block}"
-        "قال رسول الله ﷺ:\n\n"
-        f"{t_esc}\n\n"
-        f"📚 {s_esc}."
+        "📜 <b>حديث نبوي</b>\n\n"
+        f"<blockquote>{t_esc}</blockquote>\n\n"
+        f"📚 <b>المصدر:</b> {s_esc}"
     )
 
 
@@ -396,6 +441,7 @@ def get_short_surah_post():
             "kind": "short_surah",
             "body": body,
             "ayah_refs": ayah_refs,
+            "surah_num": surah_num,
             "label": f"سورة {surah_name(surah_num)} كاملة",
         }
     return None
@@ -438,14 +484,12 @@ def fetch_hadith_hadeethenc():
             continue
         raw_txt = str(detail.get("hadeeth") or "").strip()
         if 25 <= len(norm(raw_txt)) <= 650:
-            title = str(detail.get("title") or "").strip()
             attribution = str(detail.get("attribution") or "").strip()
             grade = str(detail.get("grade") or "").strip()
             source = attribution or "موسوعة الأحاديث النبوية"
             if grade:
                 source = f"{source} ({grade})"
             return {
-                "title": title,
                 "text": clean_clear_hadith_text(raw_txt),
                 "source": source,
             }
@@ -471,7 +515,6 @@ def fetch_hadith_ummah_api():
     num = payload.get("hadith_number") or payload.get("number")
     source = col_label if not num else f"{col_label} ({num})"
     return {
-        "title": "",
         "text": clean_clear_hadith_text(raw_txt),
         "source": source,
     }
@@ -480,7 +523,6 @@ def fetch_hadith_ummah_api():
 def fetch_hadith_curated_bank():
     h = random.choice(CLEAR_HADITHS_BANK)
     return {
-        "title": h.get("title") or "",
         "text": clean_clear_hadith_text(h["text"]),
         "source": h["source"],
     }
@@ -499,34 +541,51 @@ def get_hadith_post():
             item = fn()
             if item and item.get("text"):
                 print(f"🔀 مصدر الحديث المختار: {name}")
-                body = format_hadith_quote(
-                    item["text"],
-                    item["source"],
-                    title=item.get("title") or "",
-                )
+                body = format_hadith_quote(item["text"], item["source"])
                 return {"kind": "hadith", "body": body}
         except Exception:
             continue
 
     fallback = fetch_hadith_curated_bank()
-    body = format_hadith_quote(fallback["text"], fallback["source"], title=fallback.get("title") or "")
+    body = format_hadith_quote(fallback["text"], fallback["source"])
     return {"kind": "hadith", "body": body}
 
 
-def prepare_quran_audios(ayah_refs):
-    """يحضّر قائمة ملفات صوتية دقيقة لكل آية بالترتيب مع قارئ عشوائي واحد لكل منشور."""
+def prepare_quran_audios(ayah_refs, kind="ayah", surah_num=None):
+    """
+    - لآية واحدة: يرسل صوت الآية فقط.
+    - لآيات متعددة متتالية: يرسل أصوات الآيات بالترتيب.
+    - لسورة كاملة: يدمج السورة كاملة في مقطع صوتي واحد متصل (أو يرسل تلاوة السورة الكاملة دون تقطيع لكل آية).
+    """
     if not ayah_refs:
         return None, []
     reciter = choose_working_reciter(ayah_refs)
     if not reciter:
         return None, []
 
-    audio_items = []
+    chunks = []
     for s_num, a_num in ayah_refs:
         url = build_ayah_audio_url(reciter["id"], s_num, a_num)
         content = download_audio_bytes(url)
         if not content:
             return None, []
+        chunks.append((s_num, a_num, content))
+
+    if kind == "short_surah":
+        s_id = surah_num or ayah_refs[0][0]
+        merged = merge_mp3_chunks_with_ffmpeg([c[2] for c in chunks])
+        if merged:
+            return reciter, [{
+                "filename": f"surah_{int(s_id):03d}_{reciter['id']}.mp3",
+                "content": merged,
+                "title": f"سورة {surah_name(int(s_id))} كاملة",
+                "performer": reciter["name"],
+            }]
+        # إذا لم يكن ffmpeg متاحاً، نرجع قائمة فارغة حتى لا نرسل مقاطع متفرقة لكل آية
+        return None, []
+
+    audio_items = []
+    for s_num, a_num, content in chunks:
         audio_items.append({
             "filename": f"{s_num:03d}_{a_num:03d}_{reciter['id']}.mp3",
             "content": content,
@@ -644,12 +703,16 @@ def broadcast():
     reciter = None
     audio_items = []
     if post_obj.get("kind") in ("ayah", "merged_ayahs", "short_surah"):
-        reciter, audio_items = prepare_quran_audios(post_obj.get("ayah_refs") or [])
-        if reciter:
-            print(f"🎙️ القارئ المختار: {reciter['name']} ({len(audio_items)} مقطع صوتي مطابق)")
+        reciter, audio_items = prepare_quran_audios(
+            post_obj.get("ayah_refs") or [],
+            kind=post_obj.get("kind"),
+            surah_num=post_obj.get("surah_num"),
+        )
+        if reciter and audio_items:
+            print(f"🎙️ القارئ المختار: {reciter['name']} ({len(audio_items)} مقطع صوتي)")
             base_post += f"\n🎙️ <b>القارئ:</b> {html.escape(reciter['name'])}"
         else:
-            print("⚠️ تعذر تحضير الصوت بدقة؛ سيتم نشر النص القرآني فقط.")
+            print("⚠️ تعذر تحضير الصوت بصيغة السورة الكاملة؛ سيتم نشر النص القرآني فقط.")
 
     signature = f'🕌 <a href="{PLATFORM}">منصة الفتح</a>'
     msg_with_source = f"{base_post}\n\n---\n{signature}"
