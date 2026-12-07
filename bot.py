@@ -50,6 +50,10 @@ CHANNELS_WITH_SOURCE = [
     "@ahmedhskm",
     "@religious_channel00",
     "@hafzs207",
+    "@azoza505 ", 
+    "@affv0029VbB5nhMA89Mfn1g3E61P",
+    "@r_s_2027 ", 
+    " @ASG515OA",
 ]
 
 CHANNELS_WITHOUT_SOURCE = [
