@@ -1,4 +1,5 @@
 import html
+import io
 import os
 import random
 import re
@@ -11,13 +12,30 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 POST_TYPE = (os.environ.get("POST_TYPE") or "random").strip().lower()
 PLATFORM = "https://alfathplatform.vercel.app"
 BACKUP_QURAN_API = "https://api.alquran.cloud/v1"
-BACKUP_HADITH_CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions"
+EVERYAYAH_BASE = "https://everyayah.com/data"
 
-# مصادر الأحاديث: الصحيحان والأربعون النووية فقط
-HADITH_EDITIONS = [
-    {"code": "ara-bukhari", "book": "رواه البخاري", "weight": 50},
-    {"code": "ara-muslim", "book": "رواه مسلم", "weight": 40},
-    {"code": "ara-nawawi", "book": "الأربعون النووية", "weight": 10},
+# قراء متنوعون بصيغة SSSAAA.mp3 الموثوقة
+RECITERS = [
+    {"id": "Alafasy_128kbps", "name": "مشاري راشد العفاسي"},
+    {"id": "Maher_AlMuaiqly_128kbps", "name": "ماهر المعيقلي"},
+    {"id": "Yasser_Ad-Dussary_128kbps", "name": "ياسر الدوسري"},
+    {"id": "Fares_Abbad_64kbps", "name": "فارس عباد"},
+    {"id": "Ghamadi_40kbps", "name": "سعد الغامدي"},
+    {"id": "Husary_128kbps", "name": "محمود خليل الحصري"},
+]
+
+# مصادر الأحاديث (البنك الواضح + المصادر المتاحة)
+HADEETH_ENC_API = "https://hadeethenc.com/api/v1"
+UMMAH_API = "https://ummahapi.com/api"
+HADEETH_ENC_CATEGORIES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+UMMAH_COLLECTIONS = [
+    ("bukhari", "رواه البخاري"),
+    ("muslim", "رواه مسلم"),
+    ("tirmidhi", "رواه الترمذي"),
+    ("abudawud", "رواه أبو داود"),
+    ("nasai", "رواه النسائي"),
+    ("ibnmajah", "رواه ابن ماجه"),
+    ("nawawi40", "الأربعون النووية"),
 ]
 
 CHANNELS_WITH_SOURCE = [
@@ -53,24 +71,42 @@ SURAHS = [
     "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس",
 ]
 
-# احتياط فقط إذا فشل تحميل الكتب: أحاديث من الصحيحين
-HADITHS_FALLBACK = [
-    {"text": "«إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى»", "source": "رواه البخاري ومسلم"},
-    {"text": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»", "source": "رواه البخاري ومسلم"},
-    {"text": "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت»", "source": "رواه البخاري ومسلم"},
-    {"text": "«المسلم من سلم المسلمون من لسانه ويده»", "source": "رواه البخاري ومسلم"},
-    {"text": "«الكلمة الطيبة صدقة»", "source": "رواه البخاري"},
-    {"text": "«خيركم من تعلم القرآن وعلمه»", "source": "رواه البخاري"},
-    {"text": "«من يرد الله به خيراً يفقهه في الدين»", "source": "رواه البخاري ومسلم"},
-    {"text": "«إن الله رفيق يحب الرفق في الأمر كله»", "source": "رواه البخاري ومسلم"},
-    {"text": "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»", "source": "رواه البخاري ومسلم"},
-    {"text": "«من صلى عليّ صلاة صلى الله عليه بها عشراً»", "source": "رواه مسلم"},
-    {"text": "«من دل على خير فله مثل أجر فاعله»", "source": "رواه مسلم"},
-    {"text": "«أحب الأعمال إلى الله أدومها وإن قل»", "source": "رواه البخاري ومسلم"},
-    {"text": "«يسروا ولا تعسروا، وبشروا ولا تنفروا»", "source": "رواه البخاري ومسلم"},
-    {"text": "«الطهور شطر الإيمان، والحمد لله تملأ الميزان»", "source": "رواه مسلم"},
-    {"text": "«من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة»", "source": "رواه مسلم"},
-    {"text": "«أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى»", "source": "رواه البخاري"},
+CLEAR_HADITHS_BANK = [
+    {"title": "خطورة ترك الأمر بالمعروف", "text": "وَالَّذِي نَفْسِي بِيَدِهِ، لَتَأْمُرُنَّ بِالْمَعْرُوفِ، وَلَتَنْهَوُنَّ عَنِ الْمُنْكَرِ، أَوْ لَيُوشِكَنَّ اللَّهُ أَنْ يَبْعَثَ عَلَيْكُمْ عِقَابًا مِنْهُ، ثُمَّ تَدْعُونَهُ فَلَا يُسْتَجَابُ لَكُمْ", "source": "رواه الترمذي (2169)"},
+    {"title": "خطورة الظلم", "text": "اتَّقُوا الظُّلْمَ، فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ", "source": "رواه مسلم (2578)"},
+    {"title": "فساد القلب", "text": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ", "source": "متفق عليه"},
+    {"title": "خطورة الكبر", "text": "لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ", "source": "رواه مسلم (91)"},
+    {"title": "ضياع الأمانة", "text": "إِذَا ضُيِّعَتِ الْأَمَانَةُ فَانْتَظِرِ السَّاعَةَ", "source": "رواه البخاري (6496)"},
+    {"title": "كثرة القتل", "text": "لَا تَقُومُ السَّاعَةُ حَتَّى يَكْثُرَ الْهَرْجُ. قَالُوا: وَمَا الْهَرْجُ؟ قَالَ: الْقَتْلُ الْقَتْلُ", "source": "متفق عليه"},
+    {"title": "خطر النميمة", "text": "لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ", "source": "متفق عليه"},
+    {"title": "حفظ اللسان", "text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "source": "متفق عليه"},
+    {"title": "حقيقة المفلس", "text": "إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ، وَيَأْتِي قَدْ شَتَمَ هَذَا، وَقَذَفَ هَذَا، وَأَكَلَ مَالَ هَذَا...", "source": "رواه مسلم (2581)"},
+    {"title": "التمسك بالدين وقت الفتن", "text": "الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ", "source": "رواه مسلم (2948)"},
+    {"title": "التوبة إلى الله", "text": "إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ", "source": "رواه مسلم (2759)"},
+    {"title": "الموت وانقطاع العمل", "text": "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ", "source": "رواه مسلم (1631)"},
+    {"title": "ضياع الدنيا والآخرة", "text": "مَنْ كَانَتِ الْآخِرَةُ هَمَّهُ، جَعَلَ اللَّهُ غِنَاهُ فِي قَلْبِهِ، وَجَمَعَ لَهُ شَمْلَهُ، وَأَتَتْهُ الدُّنْيَا وَهِيَ رَاغِمَةٌ", "source": "رواه الترمذي (2465)"},
+    {"title": "النجاة من النار", "text": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "source": "متفق عليه"},
+    {"title": "التنافس على الدنيا", "text": "فَوَاللَّهِ مَا الْفَقْرَ أَخْشَى عَلَيْكُمْ، وَلَكِنِّي أَخْشَى أَنْ تُبْسَطَ عَلَيْكُمُ الدُّنْيَا كَمَا بُسِطَتْ عَلَى مَنْ كَانَ قَبْلَكُمْ، فَتَنَافَسُوهَا كَمَا تَنَافَسُوهَا، وَتُهْلِكَكُمْ كَمَا أَهْلَكَتْهُمْ", "source": "متفق عليه"},
+    {"title": "حق الله على عباده", "text": "حَقُّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا", "source": "متفق عليه"},
+    {"title": "خطر الكذب", "text": "إِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ", "source": "متفق عليه"},
+    {"title": "حقوق المسلمين", "text": "كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ", "source": "رواه مسلم (2564)"},
+    {"title": "محاسبة النفس", "text": "لَا تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمُرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَ فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَ أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَ أَبْلَاهُ", "source": "رواه الترمذي (2417)"},
+    {"title": "فضل التوحيد", "text": "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ", "source": "رواه مسلم (26)"},
+    {"title": "النية والعمل", "text": "إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى", "source": "رواه البخاري ومسلم"},
+    {"title": "محبة الخير للناس", "text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", "source": "رواه البخاري ومسلم"},
+    {"title": "سلامة المسلم", "text": "المسلم من سلم المسلمون من لسانه ويده", "source": "رواه البخاري ومسلم"},
+    {"title": "الكلمة الطيبة", "text": "الكلمة الطيبة صدقة", "source": "رواه البخاري"},
+    {"title": "فضل تعلم القرآن", "text": "خيركم من تعلم القرآن وعلمه", "source": "رواه البخاري"},
+    {"title": "الفقه في الدين", "text": "من يرد الله به خيراً يفقهه في الدين", "source": "رواه البخاري ومسلم"},
+    {"title": "الرفق", "text": "إن الله رفيق يحب الرفق في الأمر كله", "source": "رواه البخاري ومسلم"},
+    {"title": "التسبيح والذكر", "text": "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم", "source": "رواه البخاري ومسلم"},
+    {"title": "الصلاة على النبي ﷺ", "text": "من صلى عليّ صلاة صلى الله عليه بها عشراً", "source": "رواه مسلم"},
+    {"title": "الدلالة على الخير", "text": "من دل على خير فله مثل أجر فاعله", "source": "رواه مسلم"},
+    {"title": "أحب الأعمال إلى الله", "text": "أحب الأعمال إلى الله أدومها وإن قل", "source": "رواه البخاري ومسلم"},
+    {"title": "التيسير والتبشير", "text": "يسروا ولا تعسروا، وبشروا ولا تنفروا", "source": "رواه البخاري ومسلم"},
+    {"title": "الطهور والحمد", "text": "الطهور شطر الإيمان، والحمد لله تملأ الميزان", "source": "رواه مسلم"},
+    {"title": "طلب العلم", "text": "من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة", "source": "رواه مسلم"},
+    {"title": "كفالة اليتيم", "text": "أنا وكافل اليتيم في الجنة هكذا، وأشار بالسبابة والوسطى", "source": "رواه البخاري"},
 ]
 
 BISMILLAH = "بسم الله الرحمن الرحيم"
@@ -78,7 +114,7 @@ MIN_AYAH_CHARS = 75
 MIN_MERGED_CHARS = 95
 
 _QURAN_CACHE = None
-_HADITH_BOOK_CACHE = {}
+_ENC_CATEGORY_IDS_CACHE = {}
 
 
 def norm(text):
@@ -94,19 +130,29 @@ def strip_bismillah(text):
     return text
 
 
-def clean_clean_hadith_text(raw):
+def strip_isnad_prefix(text):
+    t = text.strip()
+    if re.match(r"^(حَدَّثَنَا|حدثنا|أَخْبَرَنَا|اخبرنا|حَدَّثَنِي|حدثني|أَخْبَرَنِي|اخبرني)\b", t):
+        m = re.search(
+            r"(?:قَالَ\s*رَسُولُ\s*اللَّهِ\s*(?:ﷺ|صلى\s*الله\s*عليه\s*وسلم)?\s*:?|أَنَّ\s*رَسُولَ\s*اللَّهِ\s*(?:ﷺ|صلى\s*الله\s*عليه\s*وسلم)?\s*قَالَ\s*:?)\s*",
+            t,
+        )
+        if m and len(t) - m.end() >= 25:
+            t = t[m.end():].strip()
+    return t
+
+
+def clean_clear_hadith_text(raw):
     t = str(raw or "").strip()
+    t = re.sub(r"<[^>]+>", "", t)
     t = re.sub(r"\u200f", "", t)
+    t = strip_isnad_prefix(t)
     t = re.sub(r"\s*[.،]\s*[.،]+", "، ", t)
     t = re.sub(r"\s*،\s*،", "،", t)
     t = re.sub(r"\s*\.\s*\.", ".", t)
     t = re.sub(r"\s+", " ", t).strip()
-    t = t.strip('"').strip()
-    if not t.startswith("«"):
-        t = f"«{t}"
-    if not t.endswith("»"):
-        t = f"{t}»"
-    return t
+    t = t.strip('"«»').strip()
+    return f"«{t}»"
 
 
 def fetch_json(url, timeout=12):
@@ -124,19 +170,65 @@ def surah_name(number):
     return str(number)
 
 
+def build_ayah_audio_url(reciter_id, surah_num, ayah_num):
+    return f"{EVERYAYAH_BASE}/{reciter_id}/{int(surah_num):03d}{int(ayah_num):03d}.mp3"
+
+
+def verify_audio_url(url, timeout=10):
+    try:
+        res = requests.head(url, timeout=timeout, allow_redirects=True)
+        if res.status_code == 200:
+            return True
+        if res.status_code in (405, 403):
+            get_res = requests.get(url, timeout=timeout, stream=True, headers={"Range": "bytes=0-1024"})
+            ok = get_res.status_code in (200, 206) and len(get_res.content) > 0
+            get_res.close()
+            return ok
+        return False
+    except Exception:
+        return False
+
+
+def choose_working_reciter(ayah_refs):
+    """يختار قارئاً عشوائياً متأكداً من توفر مقاطع الآيات المطلوبة بدقة."""
+    pool = list(RECITERS)
+    random.shuffle(pool)
+    for rec in pool:
+        if not ayah_refs:
+            return rec
+        sample_refs = ayah_refs if len(ayah_refs) <= 3 else [ayah_refs[0], ayah_refs[-1]]
+        if all(verify_audio_url(build_ayah_audio_url(rec["id"], s, a)) for s, a in sample_refs):
+            return rec
+    return None
+
+
+def download_audio_bytes(url, timeout=20):
+    try:
+        res = requests.get(url, timeout=timeout)
+        res.raise_for_status()
+        if res.content and len(res.content) > 512:
+            return res.content
+        return None
+    except Exception:
+        return None
+
+
 def format_quran_quote(raw_text, header_bism=""):
     escaped = html.escape(raw_text.strip(), quote=False)
     bism_html = f"{html.escape(header_bism, quote=False)}\n\n" if header_bism else ""
     return f"<blockquote>{bism_html}﴿ {escaped} ﴾</blockquote>"
 
 
-def format_hadith_quote(text, source):
+def format_hadith_quote(text, source, title=""):
     t_esc = html.escape(text, quote=False)
     s_esc = html.escape(source, quote=False)
+    title_block = f"<b>{html.escape(title.strip())}</b>\n\n" if title and title.strip() else ""
     return (
-        "📜 <b>حديث نبوي</b>\n\n"
-        f"<blockquote>{t_esc}</blockquote>\n\n"
-        f"📚 <b>المصدر:</b> {s_esc}"
+        "🕌 <b>أحاديث نبوية شريفة</b>\n\n"
+        f"{title_block}"
+        "قال رسول الله ﷺ:\n\n"
+        f"{t_esc}\n\n"
+        f"📚 {s_esc}."
     )
 
 
@@ -212,11 +304,17 @@ def get_long_single_ayah():
             text = strip_bismillah(text)
         clean_len = len(norm(text))
         if MIN_AYAH_CHARS <= clean_len <= 1200:
-            return (
+            body = (
                 "📖 <b>آية اليوم</b> 🍁\n\n"
                 f"{format_quran_quote(text)}\n\n"
                 f"📌 سورة {surah_name(surah)} — الآية ({number})"
             )
+            return {
+                "kind": "ayah",
+                "body": body,
+                "ayah_refs": [(surah, number)],
+                "label": f"سورة {surah_name(surah)} - الآية {number}",
+            }
     return None
 
 
@@ -230,6 +328,7 @@ def get_merged_ayahs():
             continue
         start_idx = random.randint(0, max(0, len(ayahs) - 3))
         merged_parts = []
+        ayah_refs = []
         total_clean_len = 0
         start_num = int(ayahs[start_idx].get("numberInSurah") or ayahs[start_idx].get("ayah") or (start_idx + 1))
         end_num = start_num
@@ -242,6 +341,7 @@ def get_merged_ayahs():
             if num == 1 and surah_num not in (1, 9):
                 txt = strip_bismillah(txt)
             merged_parts.append(f"{txt} ﴿{num}﴾")
+            ayah_refs.append((surah_num, num))
             total_clean_len += len(norm(txt))
             end_num = num
             if total_clean_len >= MIN_MERGED_CHARS and len(merged_parts) >= 2:
@@ -250,11 +350,17 @@ def get_merged_ayahs():
 
         if MIN_MERGED_CHARS <= total_clean_len <= 1300 and end_num > start_num:
             combined = " ".join(merged_parts)
-            return (
+            body = (
                 "📖 <b>آيات بيّنات</b> 🍁\n\n"
                 f"{format_quran_quote(combined)}\n\n"
                 f"📌 سورة {surah_name(surah_num)} — الآيات ({start_num} - {end_num})"
             )
+            return {
+                "kind": "merged_ayahs",
+                "body": body,
+                "ayah_refs": ayah_refs,
+                "label": f"سورة {surah_name(surah_num)} ({start_num}-{end_num})",
+            }
     return None
 
 
@@ -266,6 +372,7 @@ def get_short_surah_post():
             continue
 
         parts = []
+        ayah_refs = []
         for idx, a in enumerate(ayahs):
             num = int(a.get("numberInSurah") or a.get("ayah") or (idx + 1))
             txt = a.get("text") or ""
@@ -274,16 +381,23 @@ def get_short_surah_post():
             if num == 1 and surah_num not in (1, 9):
                 txt = strip_bismillah(txt)
             parts.append(f"{txt} ﴿{num}﴾")
+            ayah_refs.append((surah_num, num))
 
         if not parts:
             continue
 
-        body = " ".join(parts)
+        body_quote = " ".join(parts)
         header_bism = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" if surah_num not in (1, 9) else ""
-        return (
+        body = (
             f"📖 <b>سورة {surah_name(surah_num)} كاملة</b> 🌿\n\n"
-            f"{format_quran_quote(body, header_bism)}"
+            f"{format_quran_quote(body_quote, header_bism)}"
         )
+        return {
+            "kind": "short_surah",
+            "body": body,
+            "ayah_refs": ayah_refs,
+            "label": f"سورة {surah_name(surah_num)} كاملة",
+        }
     return None
 
 
@@ -302,40 +416,124 @@ def get_quran_post(force_short_surah=False):
     return get_long_single_ayah() or get_merged_ayahs() or get_short_surah_post()
 
 
-def fetch_hadith_from_book(edition_code):
-    if edition_code not in _HADITH_BOOK_CACHE:
-        payload = fetch_json(f"{BACKUP_HADITH_CDN}/{edition_code}.min.json", timeout=15)
-        if not payload:
-            payload = fetch_json(f"{BACKUP_HADITH_CDN}/{edition_code}.json", timeout=15)
-        hadiths = payload.get("hadiths") if isinstance(payload, dict) else None
-        _HADITH_BOOK_CACHE[edition_code] = hadiths if isinstance(hadiths, list) else []
+def fetch_hadith_hadeethenc():
+    cat_id = random.choice(HADEETH_ENC_CATEGORIES)
+    if cat_id not in _ENC_CATEGORY_IDS_CACHE:
+        listing = fetch_json(
+            f"{HADEETH_ENC_API}/hadeeths/list/?language=ar&category_id={cat_id}&page=1&per_page=30",
+            timeout=10,
+        )
+        items = listing.get("data") if isinstance(listing, dict) else None
+        ids = [x.get("id") for x in items if isinstance(x, dict) and x.get("id")] if isinstance(items, list) else []
+        _ENC_CATEGORY_IDS_CACHE[cat_id] = ids
 
-    pool = _HADITH_BOOK_CACHE[edition_code]
-    if not pool:
+    ids_pool = _ENC_CATEGORY_IDS_CACHE.get(cat_id) or []
+    if not ids_pool:
         return None
-    for _ in range(30):
-        item = random.choice(pool)
-        raw_txt = str(item.get("text") or "").strip()
-        clean_len = len(norm(raw_txt))
-        if 25 <= clean_len <= 650:
-            return {"text": clean_clean_hadith_text(raw_txt), "number": item.get("hadithnumber")}
+
+    for _ in range(4):
+        h_id = random.choice(ids_pool)
+        detail = fetch_json(f"{HADEETH_ENC_API}/hadeeths/one/?language=ar&id={h_id}", timeout=10)
+        if not isinstance(detail, dict):
+            continue
+        raw_txt = str(detail.get("hadeeth") or "").strip()
+        if 25 <= len(norm(raw_txt)) <= 650:
+            title = str(detail.get("title") or "").strip()
+            attribution = str(detail.get("attribution") or "").strip()
+            grade = str(detail.get("grade") or "").strip()
+            source = attribution or "موسوعة الأحاديث النبوية"
+            if grade:
+                source = f"{source} ({grade})"
+            return {
+                "title": title,
+                "text": clean_clear_hadith_text(raw_txt),
+                "source": source,
+            }
     return None
 
 
-def get_hadith_post():
-    weights = [x["weight"] for x in HADITH_EDITIONS]
-    for _ in range(len(HADITH_EDITIONS) + 2):
-        ed = random.choices(HADITH_EDITIONS, weights=weights, k=1)[0]
-        found = fetch_hadith_from_book(ed["code"])
-        if found:
-            source = ed["book"]
-            if found["number"]:
-                source += f" (رقم {found['number']})"
-            return format_hadith_quote(found["text"], source)
+def fetch_hadith_ummah_api():
+    col_code, col_label = random.choice(UMMAH_COLLECTIONS)
+    data = fetch_json(f"{UMMAH_API}/hadith/random?collection={col_code}", timeout=10)
+    payload = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(payload, dict):
+        return None
 
-    # احتياط: أحاديث من الصحيحين مكتوبة يدوياً
-    h = random.choice(HADITHS_FALLBACK)
-    return format_hadith_quote(clean_clean_hadith_text(h["text"]), h["source"])
+    raw_txt = str(
+        payload.get("hadith_arabic")
+        or payload.get("arabic")
+        or payload.get("text_ar")
+        or ""
+    ).strip()
+    if not raw_txt or not (25 <= len(norm(raw_txt)) <= 650):
+        return None
+
+    num = payload.get("hadith_number") or payload.get("number")
+    source = col_label if not num else f"{col_label} ({num})"
+    return {
+        "title": "",
+        "text": clean_clear_hadith_text(raw_txt),
+        "source": source,
+    }
+
+
+def fetch_hadith_curated_bank():
+    h = random.choice(CLEAR_HADITHS_BANK)
+    return {
+        "title": h.get("title") or "",
+        "text": clean_clear_hadith_text(h["text"]),
+        "source": h["source"],
+    }
+
+
+def get_hadith_post():
+    providers = [
+        ("hadeethenc", fetch_hadith_hadeethenc),
+        ("ummah_api", fetch_hadith_ummah_api),
+        ("curated_bank", fetch_hadith_curated_bank),
+    ]
+    random.shuffle(providers)
+
+    for name, fn in providers:
+        try:
+            item = fn()
+            if item and item.get("text"):
+                print(f"🔀 مصدر الحديث المختار: {name}")
+                body = format_hadith_quote(
+                    item["text"],
+                    item["source"],
+                    title=item.get("title") or "",
+                )
+                return {"kind": "hadith", "body": body}
+        except Exception:
+            continue
+
+    fallback = fetch_hadith_curated_bank()
+    body = format_hadith_quote(fallback["text"], fallback["source"], title=fallback.get("title") or "")
+    return {"kind": "hadith", "body": body}
+
+
+def prepare_quran_audios(ayah_refs):
+    """يحضّر قائمة ملفات صوتية دقيقة لكل آية بالترتيب مع قارئ عشوائي واحد لكل منشور."""
+    if not ayah_refs:
+        return None, []
+    reciter = choose_working_reciter(ayah_refs)
+    if not reciter:
+        return None, []
+
+    audio_items = []
+    for s_num, a_num in ayah_refs:
+        url = build_ayah_audio_url(reciter["id"], s_num, a_num)
+        content = download_audio_bytes(url)
+        if not content:
+            return None, []
+        audio_items.append({
+            "filename": f"{s_num:03d}_{a_num:03d}_{reciter['id']}.mp3",
+            "content": content,
+            "title": f"سورة {surah_name(s_num)} - الآية {a_num}",
+            "performer": reciter["name"],
+        })
+    return reciter, audio_items
 
 
 def generate_post():
@@ -394,17 +592,39 @@ def load_channels():
     return clean_with_src, clean_without_src
 
 
-def send(url, chat, message):
+def send_message(base_url, chat, message):
+    url = f"{base_url}/sendMessage"
     payload = {
         "chat_id": chat,
         "text": message,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }
-    res = requests.post(url, json=payload, timeout=12).json()
+    res = requests.post(url, json=payload, timeout=15).json()
     if not res.get("ok") and res.get("error_code") == 429:
         time.sleep(min(res.get("parameters", {}).get("retry_after", 3), 30))
-        res = requests.post(url, json=payload, timeout=12).json()
+        res = requests.post(url, json=payload, timeout=15).json()
+    return res
+
+
+def send_audio_file(base_url, chat, audio_item, caption=""):
+    url = f"{base_url}/sendAudio"
+    data = {
+        "chat_id": str(chat),
+        "title": audio_item["title"],
+        "performer": audio_item["performer"],
+        "parse_mode": "HTML",
+    }
+    if caption:
+        data["caption"] = caption
+    files = {
+        "audio": (audio_item["filename"], io.BytesIO(audio_item["content"]), "audio/mpeg"),
+    }
+    res = requests.post(url, data=data, files=files, timeout=30).json()
+    if not res.get("ok") and res.get("error_code") == 429:
+        time.sleep(min(res.get("parameters", {}).get("retry_after", 3), 30))
+        files["audio"] = (audio_item["filename"], io.BytesIO(audio_item["content"]), "audio/mpeg")
+        res = requests.post(url, data=data, files=files, timeout=30).json()
     return res
 
 
@@ -418,19 +638,35 @@ def broadcast():
         print("خطأ: لا توجد قنوات في CHANNELS_WITH_SOURCE أو CHANNELS_WITHOUT_SOURCE.")
         sys.exit(1)
 
-    base_post = generate_post()
+    post_obj = generate_post()
+    base_post = post_obj["body"]
+
+    reciter = None
+    audio_items = []
+    if post_obj.get("kind") in ("ayah", "merged_ayahs", "short_surah"):
+        reciter, audio_items = prepare_quran_audios(post_obj.get("ayah_refs") or [])
+        if reciter:
+            print(f"🎙️ القارئ المختار: {reciter['name']} ({len(audio_items)} مقطع صوتي مطابق)")
+            base_post += f"\n🎙️ <b>القارئ:</b> {html.escape(reciter['name'])}"
+        else:
+            print("⚠️ تعذر تحضير الصوت بدقة؛ سيتم نشر النص القرآني فقط.")
+
     signature = f'🕌 <a href="{PLATFORM}">منصة الفتح</a>'
     msg_with_source = f"{base_post}\n\n---\n{signature}"
     msg_without_source = base_post
 
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    base_url = f"https://api.telegram.org/bot{BOT_TOKEN}"
     success_count = 0
     total_targets = len(with_source) + len(without_source)
 
     for chat in with_source:
         try:
-            res = send(url, chat, msg_with_source)
+            res = send_message(base_url, chat, msg_with_source)
             if res.get("ok"):
+                for idx, item in enumerate(audio_items):
+                    cap = f"🎧 {html.escape(item['title'])} — {html.escape(item['performer'])}" if idx == 0 else ""
+                    send_audio_file(base_url, chat, item, caption=cap)
+                    time.sleep(0.25)
                 print(f"✅ [مع المصدر] تم النشر في: {chat}")
                 success_count += 1
             else:
@@ -441,8 +677,12 @@ def broadcast():
 
     for chat in without_source:
         try:
-            res = send(url, chat, msg_without_source)
+            res = send_message(base_url, chat, msg_without_source)
             if res.get("ok"):
+                for idx, item in enumerate(audio_items):
+                    cap = f"🎧 {html.escape(item['title'])} — {html.escape(item['performer'])}" if idx == 0 else ""
+                    send_audio_file(base_url, chat, item, caption=cap)
+                    time.sleep(0.25)
                 print(f"✅ [بدون مصدر] تم النشر في: {chat}")
                 success_count += 1
             else:
