@@ -2,8 +2,9 @@ name: Telegram Daily Post
 
 on:
   schedule:
-    - cron: '0 19 * * *'
-    - cron: '0 1 * * *'
+    - cron: '0 19 * * *'   
+    - cron: '0 9 * * *'    
+    - cron: '0 1 * * *'    
   workflow_dispatch:
     inputs:
       kind:
