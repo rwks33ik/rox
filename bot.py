@@ -52,20 +52,7 @@ UMMAH_COLLECTIONS = [
 
 CHANNELS_WITH_SOURCE = [
     "@VlP_2P",
-    "@zz28r",
-    "@A7s_AliAlaa",
-    "@Nartaqee57",
-    "@Auction_Elon",
-    "@ahmedhskm",
-    "@religious_channel00",
-    "@hafzs207",
-    "@azoza505 ", 
-    "@affv0029VbB5nhMA89Mfn1g3E61P",
-    "@r_s_2027 ", 
-    " @ASG515OA",
-    "NOORALQLOB",
-    "@ISLAMSALAH2",
-    "@PUREHEARTSO",
+    
 ]
 
 CHANNELS_WITHOUT_SOURCE = [
@@ -277,11 +264,15 @@ def merge_mp3_chunks_with_ffmpeg(mp3_chunks):
     return None
 
 
-def format_quran_quote(raw_text, header_bism=""):
-    """نص قرآني داخل إطار الاقتباس، وكل آية في سطرها."""
+def format_quran_quote(raw_text):
+    """نص قرآني داخل إطار الاقتباس، من اليمين."""
     escaped = html.escape(raw_text.strip(), quote=False)
-    bism_html = f"{html.escape(header_bism, quote=False)}\n\n" if header_bism else ""
-    return f"<blockquote>{bism_html}{escaped}</blockquote>"
+    return f"<blockquote>{escaped}</blockquote>"
+
+
+def rtl_ayah(txt, num):
+    """آية واحدة مع رقمها، بعلامة اتجاه يمين-يسار لتفادي الفراغ."""
+    return f"\u200f{txt} ﴿{num}﴾"
 
 
 def format_hadith_quote(text, source):
@@ -368,7 +359,7 @@ def get_long_single_ayah():
         if MIN_AYAH_CHARS <= clean_len <= 900:
             body = (
                 "📖 <b>آية اليوم</b> 🍁\n\n"
-                f"{format_quran_quote(f'{text} ﴿{number}﴾')}\n\n"
+                f"{format_quran_quote(rtl_ayah(text, number))}\n\n"
                 f"📌 سورة {surah_name(surah)} — الآية ({number})"
             )
             return {
@@ -402,7 +393,7 @@ def get_merged_ayahs():
                 continue
             if num == 1 and surah_num not in (1, 9):
                 txt = strip_bismillah(txt)
-            merged_parts.append(f"{txt} ﴿{num}﴾")
+            merged_parts.append(rtl_ayah(txt, num))
             ayah_refs.append((surah_num, num))
             total_clean_len += len(norm(txt))
             end_num = num
@@ -411,7 +402,7 @@ def get_merged_ayahs():
                     break
 
         if MIN_MERGED_CHARS <= total_clean_len <= 800 and end_num > start_num:
-            combined = "\n".join(merged_parts)
+            combined = " ".join(merged_parts)
             body = (
                 "📖 <b>آيات بيّنات</b> 🍁\n\n"
                 f"{format_quran_quote(combined)}\n\n"
@@ -442,18 +433,18 @@ def get_short_surah_post():
                 continue
             if num == 1 and surah_num not in (1, 9):
                 txt = strip_bismillah(txt)
-            parts.append(f"{txt} ﴿{num}﴾")
+            parts.append(rtl_ayah(txt, num))
             ayah_refs.append((surah_num, num))
 
         if not parts:
             continue
 
-        body_quote = "\n".join(parts)
-        header_bism = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" if surah_num not in (1, 9) else ""
-        body = (
-            f"📖 <b>سورة {surah_name(surah_num)} كاملة</b> 🌿\n\n"
-            f"{format_quran_quote(body_quote, header_bism)}"
-        )
+        body_quote = " ".join(parts)
+        bism_line = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+        head = f"📖 <b>سورة {surah_name(surah_num)} كاملة</b> 🌿\n\n"
+        if surah_num not in (1, 9):
+            head += f"{html.escape(bism_line, quote=False)}\n\n"
+        body = head + format_quran_quote(body_quote)
         return {
             "kind": "short_surah",
             "body": body,
