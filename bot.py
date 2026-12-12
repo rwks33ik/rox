@@ -17,17 +17,23 @@ PLATFORM = "https://alfathplatform.vercel.app"
 BACKUP_QURAN_API = "https://api.alquran.cloud/v1"
 EVERYAYAH_BASE = "https://everyayah.com/data"
 
-# قراء متنوعون بصيغة SSSAAA.mp3 الموثوقة
 RECITERS = [
-    {"id": "Alafasy_128kbps", "name": "مشاري راشد العفاسي"},
-    {"id": "Maher_AlMuaiqly_128kbps", "name": "ماهر المعيقلي"},
+    {"id": "Khalid_Jalil_128kbps", "name": "خالد الجليل"},
+    {"id": "Abdurrahmaan_As-Sudais_192kbps", "name": "عبدالرحمن السديس"},
     {"id": "Yasser_Ad-Dussary_128kbps", "name": "ياسر الدوسري"},
-    {"id": "Fares_Abbad_64kbps", "name": "فارس عباد"},
-    {"id": "Ghamadi_40kbps", "name": "سعد الغامدي"},
+    {"id": "Abdullah_Al-Mousa_128kbps", "name": "عبدالله الموسى"},
+    {"id": "Maher_AlMuaiqly_128kbps", "name": "ماهر المعيقلي"},
+    {"id": "Alafasy_128kbps", "name": "مشاري راشد العفاسي"},
     {"id": "Husary_128kbps", "name": "محمود خليل الحصري"},
+    {"id": "Minshawy_Murattal_128kbps", "name": "محمد صديق المنشاوي"},
+    {"id": "Abdul_Basit_Murattal_64kbps", "name": "عبدالباسط عبدالصمد"},
+    {"id": "Abdullah_Matroud_128kbps", "name": "عبدالله المطرود"},
+    {"id": "Abdullah_Basfar_192kbps", "name": "عبدالله بصفر"},
+    {"id": "Saood_ash-Shuraym_128kbps", "name": "سعود الشريم"},
+    {"id": "Ghamadi_40kbps", "name": "سعد الغامدي"},
+    {"id": "Fares_Abbad_64kbps", "name": "فارس عباد"},
 ]
 
-# مصادر الأحاديث المتنوعة
 HADEETH_ENC_API = "https://hadeethenc.com/api/v1"
 UMMAH_API = "https://ummahapi.com/api"
 HADEETH_ENC_CATEGORIES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -50,9 +56,9 @@ CHANNELS_WITH_SOURCE = [
     "@ahmedhskm",
     "@religious_channel00",
     "@hafzs207",
-    "@azoza505 ", 
+    "@azoza505 ",
     "@affv0029VbB5nhMA89Mfn1g3E61P",
-    "@r_s_2027 ", 
+    "@r_s_2027 ",
     " @ASG515OA",
     "NOORALQLOB",
     "@ISLAMSALAH2",
@@ -82,26 +88,26 @@ SURAHS = [
 ]
 
 CLEAR_HADITHS_BANK = [
-    {"text": "وَالَّذِي نَفْسِي بِيَدِهِ، لَتَأْمُرُنَّ بِالْمَعْرُوفِ، وَلَتَنْهَوُنَّ عَنِ الْمُنْكَرِ، أَوْ لَيُوشِكَنَّ اللَّهُ أَنْ يَبْعَثَ عَلَيْكُمْ عِقَابًا مِنْهُ، ثُمَّ تَدْعُونَهُ فَلَا يُسْتَجَابُ لَكُمْ", "source": "رواه الترمذي (2169)"},
-    {"text": "اتَّقُوا الظُّلْمَ، فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ", "source": "رواه مسلم (2578)"},
-    {"text": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ", "source": "متفق عليه"},
-    {"text": "لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ", "source": "رواه مسلم (91)"},
-    {"text": "إِذَا ضُيِّعَتِ الْأَمَانَةُ فَانْتَظِرِ السَّاعَةَ", "source": "رواه البخاري (6496)"},
-    {"text": "لَا تَقُومُ السَّاعَةُ حَتَّى يَكْثُرَ الْهَرْجُ. قَالُوا: وَمَا الْهَرْجُ؟ قَالَ: الْقَتْلُ الْقَتْلُ", "source": "متفق عليه"},
-    {"text": "لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ", "source": "متفق عليه"},
-    {"text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "source": "متفق عليه"},
-    {"text": "إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ، وَيَأْتِي قَدْ شَتَمَ هَذَا، وَقَذَفَ هَذَا، وَأَكَلَ مَالَ هَذَا...", "source": "رواه مسلم (2581)"},
-    {"text": "الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ", "source": "رواه مسلم (2948)"},
-    {"text": "إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ", "source": "رواه مسلم (2759)"},
-    {"text": "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ", "source": "رواه مسلم (1631)"},
-    {"text": "مَنْ كَانَتِ الْآخِرَةُ هَمَّهُ، جَعَلَ اللَّهُ غِنَاهُ فِي قَلْبِهِ، وَجَمَعَ لَهُ شَمْلَهُ، وَأَتَتْهُ الدُّنْيَا وَهِيَ رَاغِمَةٌ", "source": "رواه الترمذي (2465)"},
-    {"text": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "source": "متفق عليه"},
-    {"text": "فَوَاللَّهِ مَا الْفَقْرَ أَخْشَى عَلَيْكُمْ، وَلَكِنِّي أَخْشَى أَنْ تُبْسَطَ عَلَيْكُمُ الدُّنْيَا كَمَا بُسِطَتْ عَلَى مَنْ كَانَ قَبْلَكُمْ، فَتَنَافَسُوهَا كَمَا تَنَافَسُوهَا، وَتُهْلِكَكُمْ كَمَا أَهْلَكَتْهُمْ", "source": "متفق عليه"},
-    {"text": "حَقُّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا", "source": "متفق عليه"},
-    {"text": "إِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ", "source": "متفق عليه"},
-    {"text": "كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ", "source": "رواه مسلم (2564)"},
-    {"text": "لَا تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمُرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَ فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَ أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَ أَبْلَاهُ", "source": "رواه الترمذي (2417)"},
-    {"text": "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ", "source": "رواه مسلم (26)"},
+    {"text": "وَالَّذِي نَفْسِي بِيَدِهِ، لَتَأْمُرُنَّ بِالْمَعْرُوفِ، وَلَتَنْهَوُنَّ عَنِ الْمُنْكَرِ، أَوْ لَيُوشِكَنَّ اللَّهُ أَنْ يَبْعَثَ عَلَيْكُمْ عِقَابًا مِنْهُ، ثُمَّ تَدْعُونَهُ فَلَا يُسْتَجَابُ لَكُمْ", "source": "رواه الترمذي (2169)"},
+    {"text": "اتَّقُوا الظُّلْمَ، فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ", "source": "رواه مسلم (2578)"},
+    {"text": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ", "source": "متفق عليه"},
+    {"text": "لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ", "source": "رواه مسلم (91)"},
+    {"text": "إِذَا ضُيِّعَتِ الْأَمَانَةُ فَانْتَظِرِ السَّاعَةَ", "source": "رواه البخاري (6496)"},
+    {"text": "لَا تَقُومُ السَّاعَةُ حَتَّى يَكْثُرَ الْهَرْجُ. قَالُوا: وَمَا الْهَرْجُ؟ قَالَ: الْقَتْلُ الْقَتْلُ", "source": "متفق عليه"},
+    {"text": "لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ", "source": "متفق عليه"},
+    {"text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "source": "متفق عليه"},
+    {"text": "إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ، وَيَأْتِي قَدْ شَتَمَ هَذَا، وَقَذَفَ هَذَا، وَأَكَلَ مَالَ هَذَا...", "source": "رواه مسلم (2581)"},
+    {"text": "الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ", "source": "رواه مسلم (2948)"},
+    {"text": "إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ", "source": "رواه مسلم (2759)"},
+    {"text": "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ", "source": "رواه مسلم (1631)"},
+    {"text": "مَنْ كَانَتِ الْآخِرَةُ هَمَّهُ، جَعَلَ اللَّهُ غِنَاهُ فِي قَلْبِهِ، وَجَمَعَ لَهُ شَمْلَهُ، وَأَتَتْهُ الدُّنْيَا وَهِيَ رَاغِمَةٌ", "source": "رواه الترمذي (2465)"},
+    {"text": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "source": "متفق عليه"},
+    {"text": "فَوَاللَّهِ مَا الْفَقْرَ أَخْشَى عَلَيْكُمْ، وَلَكِنِّي أَخْشَى أَنْ تُبْسَطَ عَلَيْكُمُ الدُّنْيَا كَمَا بُسِطَتْ عَلَى مَنْ كَانَ قَبْلَكُمْ، فَتَنَافَسُوهَا كَمَا تَنَافَسُوهَا، وَتُهْلِكَكُمْ كَمَا أَهْلَكَتْهُمْ", "source": "متفق عليه"},
+    {"text": "حَقُّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا", "source": "متفق عليه"},
+    {"text": "إِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ", "source": "متفق عليه"},
+    {"text": "كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ", "source": "رواه مسلم (2564)"},
+    {"text": "لَا تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمُرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَ فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَ أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَ أَبْلَاهُ", "source": "رواه الترمذي (2417)"},
+    {"text": "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ", "source": "رواه مسلم (26)"},
     {"text": "إنما الأعمالُ بالنيات، وإنما لكل امرئ ما نوى", "source": "رواه البخاري ومسلم"},
     {"text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", "source": "رواه البخاري ومسلم"},
     {"text": "المسلم من سلم المسلمون من لسانه ويده", "source": "رواه البخاري ومسلم"},
@@ -142,9 +148,9 @@ def strip_bismillah(text):
 
 def strip_isnad_prefix(text):
     t = text.strip()
-    if re.match(r"^(حَدَّثَنَا|حدثنا|أَخْبَرَنَا|اخبرنا|حَدَّثَنِي|حدثني|أَخْبَرَنِي|اخبرني)\b", t):
+    if re.match(r"^(حَدَّثَنَا|حدثنا|أَخْبَرَنَا|اخبرنا|حَدَّثَنِي|حدثني|أَخْبَرَنِي|اخبرني)\b", t):
         m = re.search(
-            r"(?:قَالَ\s*رَسُولُ\s*اللَّهِ\s*(?:ﷺ|صلى\s*الله\s*عليه\s*وسلم)?\s*:?|أَنَّ\s*رَسُولَ\s*اللَّهِ\s*(?:ﷺ|صلى\s*الله\s*عليه\s*وسلم)?\s*قَالَ\s*:?)\s*",
+            r"(?:قَالَ\s*رَسُولُ\s*اللَّهِ\s*(?:ﷺ|صلى\s*الله\s*عليه\s*وسلم)?\s*:?|أَنَّ\s*رَسُولَ\s*اللَّهِ\s*(?:ﷺ|صلى\s*الله\s*عليه\s*وسلم)?\s*قَالَ\s*:?)\s*",
             t,
         )
         if m and len(t) - m.end() >= 25:
@@ -223,7 +229,6 @@ def download_audio_bytes(url, timeout=20):
 
 
 def merge_mp3_chunks_with_ffmpeg(mp3_chunks):
-    """يدمج عدة مقاطع MP3 في ملف MP3 واحد متصل باستخدام ffmpeg إذا كان متاحاً."""
     if not mp3_chunks:
         return None
     if len(mp3_chunks) == 1:
@@ -355,7 +360,7 @@ def get_long_single_ayah():
         if number == 1 and surah not in (1, 9):
             text = strip_bismillah(text)
         clean_len = len(norm(text))
-        if MIN_AYAH_CHARS <= clean_len <= 1200:
+        if MIN_AYAH_CHARS <= clean_len <= 900:
             body = (
                 "📖 <b>آية اليوم</b> 🍁\n\n"
                 f"{format_quran_quote(text)}\n\n"
@@ -400,7 +405,7 @@ def get_merged_ayahs():
                 if total_clean_len >= 130 or len(merged_parts) >= 4:
                     break
 
-        if MIN_MERGED_CHARS <= total_clean_len <= 1300 and end_num > start_num:
+        if MIN_MERGED_CHARS <= total_clean_len <= 800 and end_num > start_num:
             combined = " ".join(merged_parts)
             body = (
                 "📖 <b>آيات بيّنات</b> 🍁\n\n"
@@ -559,11 +564,6 @@ def get_hadith_post():
 
 
 def prepare_quran_audios(ayah_refs, kind="ayah", surah_num=None):
-    """
-    - لآية واحدة: يرسل صوت الآية فقط.
-    - لآيات متعددة متتالية: يرسل أصوات الآيات بالترتيب.
-    - لسورة كاملة: يدمج السورة كاملة في مقطع صوتي واحد متصل (أو يرسل تلاوة السورة الكاملة دون تقطيع لكل آية).
-    """
     if not ayah_refs:
         return None, []
     reciter = choose_working_reciter(ayah_refs)
@@ -576,30 +576,35 @@ def prepare_quran_audios(ayah_refs, kind="ayah", surah_num=None):
         content = download_audio_bytes(url)
         if not content:
             return None, []
-        chunks.append((s_num, a_num, content))
+        chunks.append(content)
 
+    if len(chunks) == 1:
+        merged = chunks[0]
+    else:
+        merged = merge_mp3_chunks_with_ffmpeg(chunks)
+        if not merged:
+            print("⚠️ تعذر دمج المقاطع الصوتية (تأكد من تثبيت ffmpeg)؛ سيتم نشر النص فقط.")
+            return None, []
+
+    first_s, first_a = ayah_refs[0]
+    last_s, last_a = ayah_refs[-1]
     if kind == "short_surah":
-        s_id = surah_num or ayah_refs[0][0]
-        merged = merge_mp3_chunks_with_ffmpeg([c[2] for c in chunks])
-        if merged:
-            return reciter, [{
-                "filename": f"surah_{int(s_id):03d}_{reciter['id']}.mp3",
-                "content": merged,
-                "title": f"سورة {surah_name(int(s_id))} كاملة",
-                "performer": reciter["name"],
-            }]
-        # إذا لم يكن ffmpeg متاحاً، نرجع قائمة فارغة حتى لا نرسل مقاطع متفرقة لكل آية
-        return None, []
+        s_id = int(surah_num or first_s)
+        title = f"سورة {surah_name(s_id)} كاملة"
+        fname = f"surah_{s_id:03d}_{reciter['id']}.mp3"
+    elif len(ayah_refs) == 1:
+        title = f"سورة {surah_name(first_s)} - الآية {first_a}"
+        fname = f"{first_s:03d}_{first_a:03d}_{reciter['id']}.mp3"
+    else:
+        title = f"سورة {surah_name(first_s)} ({first_a}-{last_a})"
+        fname = f"{first_s:03d}_{first_a:03d}-{last_a:03d}_{reciter['id']}.mp3"
 
-    audio_items = []
-    for s_num, a_num, content in chunks:
-        audio_items.append({
-            "filename": f"{s_num:03d}_{a_num:03d}_{reciter['id']}.mp3",
-            "content": content,
-            "title": f"سورة {surah_name(s_num)} - الآية {a_num}",
-            "performer": reciter["name"],
-        })
-    return reciter, audio_items
+    return reciter, [{
+        "filename": fname,
+        "content": merged,
+        "title": title,
+        "performer": reciter["name"],
+    }]
 
 
 def generate_post():
@@ -694,6 +699,19 @@ def send_audio_file(base_url, chat, audio_item, caption=""):
     return res
 
 
+def deliver(base_url, chat, text, audio_items):
+    if not audio_items:
+        return send_message(base_url, chat, text)
+    item = audio_items[0]
+    if len(text) <= 1024:
+        return send_audio_file(base_url, chat, item, caption=text)
+    short_cap = f"🎧 {html.escape(item['title'])} — {html.escape(item['performer'])}"
+    res = send_audio_file(base_url, chat, item, caption=short_cap)
+    if res.get("ok"):
+        send_message(base_url, chat, text)
+    return res
+
+
 def broadcast():
     if not BOT_TOKEN:
         print("خطأ: لم يتم العثور على BOT_TOKEN في المتغيرات البيئية.")
@@ -731,12 +749,8 @@ def broadcast():
 
     for chat in with_source:
         try:
-            res = send_message(base_url, chat, msg_with_source)
+            res = deliver(base_url, chat, msg_with_source, audio_items)
             if res.get("ok"):
-                for idx, item in enumerate(audio_items):
-                    cap = f"🎧 {html.escape(item['title'])} — {html.escape(item['performer'])}" if idx == 0 else ""
-                    send_audio_file(base_url, chat, item, caption=cap)
-                    time.sleep(0.25)
                 print(f"✅ [مع المصدر] تم النشر في: {chat}")
                 success_count += 1
             else:
@@ -747,12 +761,8 @@ def broadcast():
 
     for chat in without_source:
         try:
-            res = send_message(base_url, chat, msg_without_source)
+            res = deliver(base_url, chat, msg_without_source, audio_items)
             if res.get("ok"):
-                for idx, item in enumerate(audio_items):
-                    cap = f"🎧 {html.escape(item['title'])} — {html.escape(item['performer'])}" if idx == 0 else ""
-                    send_audio_file(base_url, chat, item, caption=cap)
-                    time.sleep(0.25)
                 print(f"✅ [بدون مصدر] تم النشر في: {chat}")
                 success_count += 1
             else:
